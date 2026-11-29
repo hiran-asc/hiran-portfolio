@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiran Karunananda · Research-led product designer</title>
+<meta name="description" content="Hiran Karunananda turns messy evidence into products people trust. Research-led product design for teams that want to build the right thing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@85..100,400..600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Adventor";src:url(assets/fonts/adventor-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Adventor";src:url(assets/fonts/adventor-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#080A10;          /* studio backdrop from the portrait */
+  --bg-2:#0F131C;
+  --bg-3:#161B27;
+  --line:#222837;
+  --bone:#ECEEF1;
+  --soft:#B9C0CC;
+  --mist:#8790A1;
+  --yellow:#F4C21F;      /* same yellow as the résumé */
+  --yellow-deep:#C99A00;
+  --on-yellow:#14110A;
+  --display:"Adventor","Century Gothic","Futura",system-ui,sans-serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --wrap:1200px;
+  --gut:clamp(22px,4.5vw,64px);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* The site is art-directed dark to match the portrait; tokens are the same in both schemes. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*:before,*:after{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--bone);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.display{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.98}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.scrolled{background:rgba(8,10,16,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;max-width:none}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.note-logo{width:38px;height:38px;flex:none;transform:rotate(-6deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.brand:hover .note-logo,.brand:focus-visible .note-logo{transform:rotate(0) translateY(-3px)}
+.brand-name{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em}
+.nav{display:flex;align-items:center;gap:34px;font-size:16px}
+.nav a{text-decoration:none;color:var(--soft);transition:color .2s}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--bone)}
+.nav .cta{color:var(--yellow);border:1.5px solid var(--yellow);padding:9px 18px;border-radius:999px;font-weight:600}
+.nav .cta:hover{color:var(--on-yellow);background:var(--yellow)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--bone);font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 80px);overflow:hidden;isolation:isolate;display:flex;align-items:center}
+.hero .photo{position:absolute;right:max(-60px,calc((100vw - var(--wrap))/2 - 100px));bottom:0;height:min(100%,940px);width:auto;z-index:-1;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%,#000 82%,transparent 100%),linear-gradient(to top,transparent 0,#000 24%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 30%,#000 82%,transparent 100%),linear-gradient(to top,transparent 0,#000 24%);mask-composite:intersect}
+.hero .wrap{width:100%;padding-top:20px;padding-bottom:80px}
+.hero h1{font-size:clamp(50px,6.3vw,98px);max-width:8.6em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.16em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(108%);animation:rise .9s cubic-bezier(.2,.7,.1,1) forwards}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.08s}.hero h1 .ln:nth-child(4)>span{animation-delay:.16s}.hero h1 .ln:nth-child(5)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.messy i{font-style:normal;display:inline-block}
+.under{position:relative;display:inline-block}
+.under svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;overflow:visible}
+.under path{stroke:var(--yellow);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw .9s .9s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{max-width:30em;margin-top:34px;color:var(--soft);font-size:clamp(17px,1.4vw,20px);opacity:0;animation:fade .8s .55s forwards}
+.lede b{color:var(--bone);font-weight:600}
+@keyframes fade{to{opacity:1}}
+.acts{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;opacity:0;animation:fade .8s .7s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--sans);padding:16px 24px;border-radius:999px;text-decoration:none;border:1.5px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.btn.y{background:var(--yellow);color:var(--on-yellow)}
+.btn.y:hover{background:#FFD43B}
+.btn.o{border-color:#3A4152;color:var(--bone)}
+.btn.o:hover{border-color:var(--bone)}
+
+/* section scaffolding */
+.sec{padding:clamp(110px,13vw,180px) 0}
+.h2{font-size:clamp(40px,5vw,72px)}
+.kick{font-family:var(--hand);font-size:28px;color:var(--yellow);line-height:1;display:block;margin-bottom:14px;transform:rotate(-2deg);transform-origin:left}
+.intro{color:var(--soft);max-width:30em;margin-top:22px;font-size:19px}
+
+/* value */
+.value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,6vw,96px) clamp(40px,7vw,120px);margin-top:clamp(64px,7vw,100px)}
+.v{position:relative;padding-top:30px}
+.v:before{content:"";position:absolute;top:0;left:0;width:44px;height:5px;border-radius:3px;background:var(--yellow)}
+.v h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;font-size:clamp(26px,2.4vw,34px);line-height:1.08}
+.v p{color:var(--soft);margin-top:14px;max-width:25em}
+.v .how{margin-top:18px;font-size:15px;color:var(--mist);line-height:1.5}
+.v .how b{color:var(--bone);font-weight:500}
+
+/* work */
+.work-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:clamp(40px,5vw,64px);background:var(--bg-2);border-radius:20px;overflow:hidden;text-decoration:none;border:1px solid var(--line);transition:border-color .25s}
+.feature:hover{border-color:#3A4152}
+.feature .art{display:flex;align-items:center;justify-content:center;padding:40px;min-height:440px;background:var(--bg-3)}
+.feature .txt{padding:clamp(32px,4.5vw,60px);display:flex;flex-direction:column}
+.tag{font-size:15px;color:var(--mist)}
+.feature h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;font-size:clamp(30px,3.2vw,44px);line-height:1.04;margin-top:14px}
+.feature p{color:var(--soft);margin-top:18px}
+.facts{display:flex;gap:36px;margin-top:auto;padding-top:36px;flex-wrap:wrap}
+.facts div{font-size:14.5px;color:var(--mist);line-height:1.35;max-width:9.5em}
+.facts b{display:block;font-family:var(--display);color:var(--bone);font-size:30px;letter-spacing:-.03em;margin-bottom:4px}
+.read{margin-top:32px;display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--yellow)}
+.rows{list-style:none;margin-top:28px}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.rows h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;font-size:clamp(21px,2vw,27px);line-height:1.15;margin-top:4px}
+.soon{font-size:13.5px;color:var(--mist);border:1px dashed #3A4152;border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+.feature.alt{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);cursor:default}
+.feature.alt .art{order:2}
+.feature.alt:hover{border-color:var(--line)}
+.wk{list-style:none;margin-top:26px;display:grid;gap:12px}
+.wk li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;font-size:15.5px;color:var(--soft);line-height:1.45}
+.wk li b{font-family:var(--display);color:var(--bone);font-weight:700;font-size:15px;white-space:nowrap}
+.wk li i{font-style:normal;color:var(--mist)}
+.fsoon{margin-top:30px;align-self:flex-start}
+@media (max-width:900px){.feature.alt{grid-template-columns:1fr}.feature.alt .art{order:0}}
+
+/* process: follow one idea */
+.journey{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,100px);margin-top:clamp(56px,6vw,90px)}
+.stage-wrap{position:sticky;top:110px;align-self:start}
+.stage{position:relative;aspect-ratio:1/0.9;background:var(--bg-2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.rail{position:absolute;left:28px;right:28px;top:26px;height:30px}
+.rail .track{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
+.rail .fill{position:absolute;left:0;top:14px;height:2px;background:var(--yellow);width:0;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.rail .dot{position:absolute;top:10px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--bg-2);border:2px solid #3A4152;transition:border-color .3s,background .3s}
+.rail .dot.on{border-color:var(--yellow);background:var(--yellow)}
+.rail .chip{position:absolute;top:-2px;width:26px;height:26px;margin-left:-13px;transition:left .6s cubic-bezier(.4,0,.2,1)}
+.scene{position:absolute;inset:70px 24px 24px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s}
+.scene.on{opacity:1;transform:none}
+.scene svg{width:100%;height:100%}
+.steps{list-style:none}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step .n{font-family:var(--display);font-weight:700;color:var(--yellow);font-size:16px;letter-spacing:.02em}
+.step h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;font-size:clamp(30px,3vw,42px);line-height:1.04;margin-top:8px}
+.step p{color:var(--soft);margin-top:14px;max-width:22em}
+.step .fw{margin-top:16px;font-size:15px;color:var(--mist)}
+.step .fw b{color:var(--bone);font-weight:500}
+.step .mini{display:none}
+.example{font-family:var(--hand);font-size:24px;color:var(--yellow);margin-top:10px}
+
+/* contact */
+.end{padding:clamp(120px,13vw,180px) 0 44px;border-top:1px solid var(--line)}
+.end h2{font-size:clamp(46px,7vw,108px);max-width:9em}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(60px,7vw,96px)}
+.contact a{display:flex;align-items:center;gap:16px;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;transition:color .2s}
+.contact a:hover{color:var(--yellow)}
+.contact a span{font-size:14.5px;color:var(--mist);display:block}
+.contact a b{font-weight:500;font-size:18px;display:block;margin-top:2px}
+.contact a div{flex:1}
+.contact a .ci{width:26px;height:26px;flex:none;color:var(--yellow)}
+.contact a svg:not(.ci){flex:none;opacity:.55;transition:transform .2s,opacity .2s}
+.contact a:hover svg:not(.ci){opacity:1;transform:translate(2px,-2px)}
+.base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:80px;font-size:14px;color:#646C7C}
+
+/* case study */
+#cs{display:none}
+body.case #home{display:none}
+body.case #cs{display:block}
+.cs-hero{padding:clamp(60px,8vw,110px) 0 clamp(40px,5vw,70px)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:16px}
+.back:hover{color:var(--yellow)}
+.cs-hero h1{font-size:clamp(50px,7vw,104px);margin-top:30px;max-width:8.5em}
+.cs-hero .sub{font-size:clamp(19px,1.8vw,23px);color:var(--soft);max-width:30em;margin-top:24px}
+.snap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:60px;padding-top:26px;border-top:1px solid var(--line)}
+.snap h3{font-size:14.5px;color:var(--mist);font-weight:500}
+.snap p{margin-top:6px;font-size:16.5px;line-height:1.45}
+.chap{padding:clamp(80px,9vw,130px) 0;border-top:1px solid var(--line)}
+.chap h2{font-size:clamp(34px,4vw,56px);max-width:13em}
+.chap .say{font-size:19px;color:var(--soft);max-width:33em;margin-top:20px}
+.fig{margin-top:52px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig svg{width:100%;height:auto;display:block}
+.hn{font-family:var(--hand);font-size:24px;color:var(--yellow);margin-top:14px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.tri div{padding-top:18px;border-top:3px solid var(--yellow)}
+.tri div.parked{border-top:3px dashed #3A4152;color:var(--soft)}
+.tri h3{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
+.tri p{font-size:16.5px;margin-top:8px;color:var(--soft)}
+.next{margin-top:48px;background:var(--yellow);color:var(--on-yellow);padding:28px 30px;border-radius:16px;font-size:20px;line-height:1.45;max-width:40em}
+.next b{display:block;font-family:var(--hand);font-size:26px;font-weight:600;margin-bottom:4px}
+
+/* responsive */
+@media (max-width:900px){
+  .nav{display:none}
+  .menu-btn{display:inline-block}
+  .nav.open{display:flex;position:absolute;top:80px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:22px;padding:26px var(--gut) 32px;background:var(--bg);border-bottom:1px solid var(--line);font-size:20px}
+  .hero{min-height:0;display:block}
+  .hero .photo{position:relative;right:auto;width:min(78%,440px);height:auto;max-width:none;margin:0 auto;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 40%);mask-image:linear-gradient(to top,transparent 0,#000 40%)}
+  .hero .wrap{margin-top:-18vw;padding-top:0;padding-bottom:64px}
+  .hero h1{font-size:clamp(40px,11vw,64px)}
+  .lede{margin-top:22px}
+  .acts{margin-top:24px}
+  .value-grid{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr}
+  .feature .art{min-height:300px;padding:28px}
+  .journey{grid-template-columns:1fr}
+  .stage-wrap{display:none}
+  .step{min-height:0;opacity:1;padding:34px 0;border-top:1px solid var(--line)}
+  .step .mini{display:block;margin-top:22px;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .step .mini svg{width:100%;height:auto}
+  .contact{grid-template-columns:1fr}
+  .snap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tri{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .rows li{grid-template-columns:1fr}
+  .rows .soon{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero h1 .ln>span{animation:none;transform:none}
+  .lede,.acts{animation:none;opacity:1}
+  .under path{animation:none;stroke-dashoffset:0}
+  .scene,.rail .fill,.rail .chip,.note-logo{transition:none}
+}
+.tag{display:inline-flex;align-items:center;gap:9px}
+.tag .di{width:22px;height:22px;flex:none;color:var(--yellow)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="note" viewBox="0 0 40 40">
+    <path d="M4 4h32v24l-8 8H4z" fill="#F4C21F"/>
+    <path d="M28 36v-8h8z" fill="#C99A00"/>
+    <path d="M11 11l-.6 16M10.5 20c3.5-4.2 7-3.2 7 .4l-.3 6.6M23 10.5l-.8 16.5M29.4 15.3l-6.8 5.2 7 6" fill="none" stroke="#14110A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="arrow-ne" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#about" aria-label="Hiran Karunananda, back to top">
+      <svg class="note-logo" aria-hidden="true"><use href="#note"/></svg>
+      <span class="brand-name">Hiran Karunananda</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <!-- ============ ABOUT / HERO ============ -->
+  <section class="hero" id="about" aria-labelledby="hero-h">
+    <img class="photo" src="assets/portrait.jpg" alt="Hiran Karunananda, smiling with arms crossed, in a navy and teal striped polo" width="900" height="963" fetchpriority="high">
+    <div class="wrap">
+      <h1 class="display" id="hero-h"><span class="vh">Turning messy evidence into products people trust.</span>
+        <span class="ln" aria-hidden="true"><span>Turning</span></span>
+        <span class="ln messy" aria-hidden="true"><span id="messy">messy evidence</span></span>
+        <span class="ln" aria-hidden="true"><span>into products</span></span>
+        <span class="ln" aria-hidden="true"><span class="under">people trust.<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14C60 6 140 4 297 9"/></svg></span></span>
+      </h1>
+      <p class="lede">I’m <b>Hiran</b>, a UX and product design lead who starts with research. For 20 years I’ve helped teams in Sweden, the UK, the US and Australia find out what’s really going on, then build what people actually need.</p>
+      <div class="acts">
+        <a class="btn y" href="#work">See the work</a>
+        <a class="btn o" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALUE ============ -->
+  <section class="sec" aria-labelledby="value-h" style="padding-top:clamp(60px,7vw,100px)">
+    <div class="wrap">
+      <span class="kick">what you get</span>
+      <h2 class="display h2" id="value-h">What changes when<br>I join your team</h2>
+      <div class="value-grid">
+        <div class="v">
+          <h3>Fewer wasted sprints</h3>
+          <p>Ideas meet real users before they meet engineering, so the team builds what has already been tested.</p>
+          <p class="how"><b>How:</b> dual-track discovery, prototype testing, usability benchmarks</p>
+        </div>
+        <div class="v">
+          <h3>Decisions people can stand behind</h3>
+          <p>Research becomes clear insights, ranked opportunities and measures the whole team can see and challenge.</p>
+          <p class="how"><b>How:</b> Jobs to Be Done, opportunity solution trees, North Star and HEART metrics</p>
+        </div>
+        <div class="v">
+          <h3>Design that scales without breaking</h3>
+          <p>Systems, accessibility and privacy are there from the first screen, not patched in after launch.</p>
+          <p class="how"><b>How:</b> design systems and tokens, WCAG 2.2, GDPR and privacy by design</p>
+        </div>
+        <div class="v">
+          <h3>AI that multiplies the team</h3>
+          <p>Agents take the heavy lifting, people keep the judgment. Faster cycles, same standards.</p>
+          <p class="how"><b>How:</b> agentic design-to-code workflows, AI-assisted synthesis with human review</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="sec" id="work" aria-labelledby="work-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="work-top">
+        <div><span class="kick">proof</span><h2 class="display h2" id="work-h">Selected work</h2></div>
+      </div>
+
+      <a class="feature" href="#engineering-intelligence">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 420 380" width="100%" style="max-width:420px">
+            <g transform="translate(210,190)" fill="none" stroke="#2B3243">
+              <circle r="170"/><circle r="122"/><circle r="74"/><circle r="28"/>
+              <line x1="-178" x2="178"/><line y1="-178" y2="178"/>
+              <path d="M0 0 L170 0 A170 170 0 0 0 120 -120 Z" fill="#F4C21F" fill-opacity=".12" stroke="none"/>
+              <line x2="170" stroke="#F4C21F" stroke-width="2"/>
+            </g>
+            <g fill="#ECEEF1"><circle cx="290" cy="150" r="6"/><circle cx="150" cy="120" r="5"/><circle cx="175" cy="270" r="6"/><circle cx="280" cy="255" r="4.5"/><circle cx="110" cy="210" r="4"/></g>
+            <g fill="none" stroke="#F4C21F" stroke-width="2.2" stroke-dasharray="5 5"><circle cx="345" cy="292" r="15"/><circle cx="84" cy="84" r="12"/></g>
+            <text x="300" y="342" fill="#F4C21F" font-family="Caveat,cursive" font-size="26" font-weight="600">blind spot!</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg>AI platform · internal bet at Ascentic</span>
+          <h3>Making project confidence visible, from first evidence to go or no-go</h3>
+          <p>Six AI agents read a client’s documents, code and calls. I designed how their findings and blind spots become something consultants and clients can see and agree on.</p>
+          <div class="facts">
+            <div><b>6</b>specialist agents, one shared view</div>
+            <div><b>2 wks</b>concept to live demo</div>
+            <div><b>2</b>audiences, one story</div>
+          </div>
+          <span class="read">Read the case study
+            <svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></span>
+        </div>
+      </a>
+
+      <article class="feature alt" aria-labelledby="gh-h">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 420 420" width="100%" style="max-width:420px">
+            <rect x="10" y="10" width="400" height="400" rx="14" fill="#ECEEF1"/>
+            <rect x="10" y="10" width="400" height="38" rx="14" fill="#0F131C"/><rect x="10" y="34" width="400" height="14" fill="#0F131C"/>
+            <rect x="28" y="23" width="70" height="12" rx="3" fill="#ECEEF1"/>
+            <g fill="#5A6172"><rect x="276" y="25" width="30" height="8" rx="2"/><rect x="314" y="25" width="30" height="8" rx="2"/><rect x="352" y="25" width="38" height="8" rx="2"/></g>
+            <g font-family="Instrument Sans,sans-serif" font-weight="600" font-size="14">
+              <rect x="28" y="64" width="176" height="56" rx="10" fill="#F4C21F"/><text x="44" y="98" fill="#14110A">Tenants</text>
+              <rect x="216" y="64" width="176" height="56" rx="10" fill="#0F131C"/><text x="232" y="98" fill="#ECEEF1">Housing seekers</text>
+            </g>
+            <g><rect x="28" y="136" width="114" height="62" rx="8" fill="#C9CED7"/><rect x="153" y="136" width="114" height="62" rx="8" fill="#C9CED7"/><rect x="278" y="136" width="114" height="62" rx="8" fill="#C9CED7"/></g>
+            <g fill="#8790A1"><rect x="28" y="206" width="90" height="7" rx="3"/><rect x="153" y="206" width="80" height="7" rx="3"/><rect x="278" y="206" width="96" height="7" rx="3"/></g>
+            <rect x="28" y="232" width="364" height="44" rx="22" fill="#FFFFFF" stroke="#C9CED7"/>
+            <circle cx="52" cy="254" r="7" fill="none" stroke="#5A6172" stroke-width="2"/><path d="M57 259l5 5" stroke="#5A6172" stroke-width="2"/>
+            <text x="70" y="259" font-family="Instrument Sans,sans-serif" font-size="13" fill="#5A6172">Available to rent</text>
+            <rect x="28" y="292" width="364" height="102" rx="10" fill="#0F131C"/>
+            <rect x="28" y="292" width="150" height="102" rx="10" fill="#F4C21F"/><rect x="168" y="292" width="10" height="102" fill="#F4C21F"/>
+            <path d="M58 362l26-28 22 22 14-12 30 18z" fill="#14110A" opacity=".85"/><circle cx="134" cy="322" r="9" fill="#14110A" opacity=".85"/>
+            <g font-family="Instrument Sans,sans-serif"><text x="194" y="332" font-size="15" font-weight="700" fill="#ECEEF1">16 new apartments</text><text x="194" y="352" font-size="13" fill="#B9C0CC">available for rent</text><text x="194" y="370" font-size="13" fill="#B9C0CC">in the fall</text></g>
+          </svg>
+        </div>
+        <div class="txt">
+          <span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Housing · Sweden · UX workshops and redesign</span>
+          <h3 id="gh-h">Gotlandshem: helping tenants and home seekers find their way in</h3>
+          <p>Few visitors reached the pages made for them. I planned and led three workshops with customer service, content and IT, then reshaped the homepage around what people come to do.</p>
+          <ul class="wk">
+            <li><b>Process review</b><span>Pain points from customer service <i>· empathy map, task analysis</i></span></li>
+            <li><b>Feasibility</b><span>What the housing system’s data allows <i>· integration constraints</i></span></li>
+            <li><b>Design workshop</b><span>Concept sketches tested with the client <i>· report for wireframes</i></span></li>
+          </ul>
+          <p style="margin-top:22px">The redesign swaps the news slider for clear Tenants and Housing seekers buttons, brings three news stories and the rental search forward, and adds an image-led alert for news that can’t be missed.</p>
+          <span class="soon fsoon">Case study soon</span>
+        </div>
+      </article>
+
+      <ul class="rows" aria-label="More projects">
+        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Energy</span><h3>Qurrent: one clear view of a renewable grid’s moving parts</h3></div><span class="soon">Case study soon</span></li>
+        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 12.5h2.5l1.2-2.4 1.8 4.4 1.3-2h2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Healthcare</span><h3>AIM Dermalyser: a melanoma-detection app built for clinical studies</h3></div><span class="soon">Case study soon</span></li>
+        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>AI practice · retail and hospitality</span><h3>A design-to-code workflow that lets a POS team test ideas before code</h3></div><span class="soon">Case study soon</span></li>
+        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M7 14.5h4" stroke="currentColor" stroke-width="1.7"/></svg>FinTech · USA</span><h3>Intuit QuickBooks: training and certification that feels like one product</h3></div><span class="soon">Case study soon</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="sec" id="process" aria-labelledby="proc-h" style="padding-top:0">
+    <div class="wrap">
+      <span class="kick">how I work</span>
+      <h2 class="display h2" id="proc-h">Follow one idea,<br>from note to number</h2>
+      <p class="intro">Every product decision I make can be traced back to something a real person said. Here’s the journey, using a logistics dispatch tool as the example.</p>
+
+      <div class="journey">
+        <div class="stage-wrap" aria-hidden="true">
+          <div class="stage" id="stage">
+            <div class="rail"><div class="track"></div><div class="fill" id="fill"></div><div id="dots"></div><svg class="chip" id="chip"><use href="#note"/></svg></div>
+            <!-- scenes are injected from templates below -->
+          </div>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="step" data-i="0"><span class="n">1 · Hear it</span><h3>A note on the wall</h3><p>A dispatcher says: “I type the same job in three times.” That one sentence becomes our starting point.</p><p class="fw"><b>Methods:</b> interviews, contextual inquiry, shadowing a shift</p><div class="mini"></div></li>
+          <li class="step" data-i="1"><span class="n">2 · Find the pattern</span><h3>Many notes, one theme</h3><p>Dozens of observations cluster around one cost: double entry, every shift, every dispatcher.</p><p class="fw"><b>Methods:</b> affinity mapping, Jobs to Be Done</p><div class="mini"></div></li>
+          <li class="step" data-i="2"><span class="n">3 · Pick the opportunity</span><h3>The branch worth climbing</h3><p>We map the ways to fix it and choose the one that matters most to users and to the business.</p><p class="fw"><b>Methods:</b> opportunity solution tree, impact vs effort</p><div class="mini"></div></li>
+          <li class="step" data-i="3"><span class="n">4 · Sketch options</span><h3>Three cheap ideas</h3><p>Rough flows, made fast and easy to throw away. One survives the team critique.</p><p class="fw"><b>Methods:</b> sketching, user flows, AI-generated variants</p><div class="mini"></div></li>
+          <li class="step" data-i="4"><span class="n">5 · Test it</span><h3>Real tasks, real people</h3><p>Five dispatchers try the prototype. We fix what trips them up before a line of code is written.</p><p class="fw"><b>Methods:</b> moderated usability testing, task success, time on task</p><div class="mini"></div></li>
+          <li class="step" data-i="5"><span class="n">6 · Ship it</span><h3>Built from the system</h3><p>Specs land on the engineering board, built from the design system, accessible by default, released in slices.</p><p class="fw"><b>Methods:</b> design tokens, WCAG 2.2, design QA with developers</p><div class="mini"></div></li>
+          <li class="step" data-i="6"><span class="n">7 · Measure</span><h3>The note becomes a number</h3><p>Re-entry time drops. The metric tells us it worked, and points to what we learn next.</p><p class="fw"><b>Methods:</b> North Star metric, HEART, session analytics</p><div class="mini"></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CASE STUDY ============ -->
+<article id="cs" aria-labelledby="cs-h">
+  <div class="cs-hero"><div class="wrap">
+    <a class="back" href="#work"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
+    <h1 class="display" id="cs-h">Making discovery visible</h1>
+    <p class="sub">An agentic platform that turns scattered client evidence into a confident go or no-go for new software projects.</p>
+    <div class="snap">
+      <div><h3>My role</h3><p>Lead UX designer</p></div>
+      <div><h3>Team</h3><p>Head of Business Development &amp; Innovation, software architect, front-end developer</p></div>
+      <div><h3>Status</h3><p>Internal AI bet at Ascentic, still evolving</p></div>
+      <div><h3>My part</h3><p>Consultant journey, confidence model, client review, design-to-code workflow</p></div>
+    </div>
+  </div></div>
+
+  <section class="chap"><div class="wrap">
+    <span class="kick">the problem</span>
+    <h2 class="display">Discovery lived in too many places</h2>
+    <p class="say">Requirements, code, call notes and emails never met in one view. Gaps showed up late, and “how sure are we?” was a feeling, not something anyone could point to.</p>
+  </div></section>
+
+  <section class="chap"><div class="wrap">
+    <span class="kick">the concept</span>
+    <h2 class="display">One spine from raw evidence to readiness</h2>
+    <div class="fig">
+      <svg viewBox="0 0 1100 230" style="min-width:760px" role="img" aria-label="Evidence, Analysis, Radar, Blind spots, Grill and Readiness in a line, with GitHub connect branching from Evidence">
+        <line x1="60" y1="90" x2="1040" y2="90" stroke="#3A4152" stroke-width="2"/>
+        <g font-family="Instrument Sans,sans-serif" text-anchor="middle" fill="#ECEEF1">
+          <g transform="translate(60,90)"><circle r="20" fill="#ECEEF1"/><text y="-38" font-size="18" font-weight="600">Evidence</text><text y="50" font-size="14" fill="#8790A1">docs, calls, BRDs</text></g>
+          <g transform="translate(256,90)"><circle r="15" fill="#0F131C" stroke="#ECEEF1" stroke-width="2"/><text y="-38" font-size="18" font-weight="600">Analysis</text><text y="50" font-size="14" fill="#8790A1">six agents, one brain</text></g>
+          <g transform="translate(452,90)"><circle r="15" fill="#0F131C" stroke="#ECEEF1" stroke-width="2"/><text y="-38" font-size="18" font-weight="600">Radar</text><text y="50" font-size="14" fill="#8790A1">where we stand</text></g>
+          <g transform="translate(648,90)"><circle r="15" fill="#0F131C" stroke="#F4C21F" stroke-width="2.4" stroke-dasharray="4 3"/><text y="-38" font-size="18" font-weight="600">Blind spots</text><text y="50" font-size="14" fill="#8790A1">what nobody asked</text></g>
+          <g transform="translate(844,90)"><circle r="15" fill="#0F131C" stroke="#ECEEF1" stroke-width="2"/><text y="-38" font-size="18" font-weight="600">Grill</text><text y="50" font-size="14" fill="#8790A1">challenge assumptions</text></g>
+          <g transform="translate(1040,90)"><circle r="20" fill="#F4C21F"/><path d="M-8 0l5 5 10-10" stroke="#14110A" stroke-width="3" fill="none"/><text y="-38" font-size="18" font-weight="600">Readiness</text><text y="50" font-size="14" fill="#8790A1">go or no-go</text></g>
+        </g>
+        <path d="M60 150c0 40 30 55 80 55" stroke="#8790A1" stroke-dasharray="4 4" fill="none"/>
+        <rect x="140" y="188" width="150" height="34" rx="17" fill="none" stroke="#3A4152"/>
+        <text x="215" y="210" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="14" fill="#ECEEF1">+ GitHub connect</text>
+        <text x="310" y="212" font-family="Caveat,cursive" font-size="24" font-weight="600" fill="#F4C21F">reading the codebase became a value signal of its own</text>
+      </svg>
+    </div>
+  </div></section>
+
+  <section class="chap"><div class="wrap">
+    <span class="kick">inside the analysis</span>
+    <h2 class="display">Show the reasoning, not just the answer</h2>
+    <p class="say">A live console lets consultants watch each agent work, so they can trust a finding or challenge it. Blind spots stand out, because the unknowns are the most valuable output.</p>
+    <div class="fig">
+      <svg viewBox="0 0 1100 420" style="min-width:820px" role="img" aria-label="Recreated analysis console: agent roster, findings stream, and a live tally of 128 findings, 2 conflicts, 6 questions and 6 blind spots">
+        <rect x="1" y="1" width="1098" height="418" rx="16" fill="#0F131C" stroke="#222837"/>
+        <g font-family="Instrument Sans,sans-serif" fill="#ECEEF1">
+          <text x="28" y="46" font-size="21" font-weight="600">Analysing evidence</text>
+          <text x="28" y="70" font-size="14" fill="#8790A1">Six specialist agents reasoning across nine sources</text>
+          <rect x="28" y="86" width="1044" height="6" rx="3" fill="#222837"/><rect x="28" y="86" width="658" height="6" rx="3" fill="#F4C21F"/>
+          <text x="1072" y="78" font-size="14" text-anchor="end" font-weight="600">First read 63%</text>
+          <g font-size="14.5" font-weight="500">
+            <g transform="translate(28,112)"><rect width="230" height="38" rx="8" fill="#161B27"/><text x="14" y="24">Requirement</text><text x="216" y="24" text-anchor="end" fill="#F4C21F">Done</text></g>
+            <g transform="translate(28,158)"><rect width="230" height="38" rx="8" fill="#161B27"/><text x="14" y="24">Repository</text><text x="216" y="24" text-anchor="end" fill="#F4C21F">Done</text></g>
+            <g transform="translate(28,204)"><rect width="230" height="38" rx="8" fill="#161B27"/><text x="14" y="24">Architecture</text><text x="216" y="24" text-anchor="end" fill="#8790A1">Active</text></g>
+            <g transform="translate(28,250)"><rect width="230" height="38" rx="8" fill="#161B27"/><text x="14" y="24">Risk</text><text x="216" y="24" text-anchor="end" fill="#8790A1">Active</text></g>
+            <g transform="translate(28,296)"><rect width="230" height="38" rx="8" fill="#161B27"/><text x="14" y="24">UX</text><text x="216" y="24" text-anchor="end" fill="#8790A1">Active</text></g>
+            <g transform="translate(28,342)"><rect width="230" height="38" rx="8" fill="#161B27"/><text x="14" y="24">Question</text><text x="216" y="24" text-anchor="end" fill="#5A6172">Idle</text></g>
+          </g>
+          <rect x="278" y="112" width="560" height="268" rx="10" fill="#161B27"/>
+          <text x="298" y="142" font-size="16" font-weight="600">Findings</text>
+          <g font-size="15">
+            <text x="298" y="180">Extracted 24 functional requirements from BRD v3</text>
+            <text x="298" y="212">OAuth2 detected, 14 REST routes, no offline layer</text>
+            <text x="298" y="244">3 requirements with no acceptance criteria</text>
+            <text x="298" y="276" fill="#F4C21F">Roles undefined: partner, dispatcher or driver?</text>
+            <text x="298" y="308" fill="#5A6172">Architecture agent reasoning…</text>
+          </g>
+          <rect x="858" y="112" width="214" height="268" rx="10" fill="#161B27"/>
+          <text x="876" y="142" font-size="16" font-weight="600">Live tally</text>
+          <g font-size="15"><text x="876" y="184">Findings</text><text x="1054" y="184" text-anchor="end" font-weight="600">128</text>
+            <text x="876" y="218">Conflicts</text><text x="1054" y="218" text-anchor="end" font-weight="600">2</text>
+            <text x="876" y="252">Questions</text><text x="1054" y="252" text-anchor="end" font-weight="600">6</text>
+            <text x="876" y="296" fill="#F4C21F">Blind spots</text><text x="1054" y="296" text-anchor="end" font-weight="600" fill="#F4C21F">6</text></g>
+        </g>
+      </svg>
+    </div>
+    <p class="hn">recreated from the original wireframes for confidentiality</p>
+  </div></section>
+
+  <section class="chap"><div class="wrap">
+    <span class="kick">the design challenge</span>
+    <h2 class="display">Turning “how sure are we?” into a shape</h2>
+    <p class="say">Confidence rose as consultants followed up. The biggest jump came exactly where the biggest gap had been.</p>
+    <div class="fig">
+      <svg viewBox="0 0 900 260" style="min-width:640px" role="img" aria-label="Confidence: existing system 63 to 72 percent, authentication gap 48 to 86 percent, overall 76 to 82 percent">
+        <g font-family="Instrument Sans,sans-serif" fill="#ECEEF1">
+          <g stroke="#222837"><line x1="260" y1="20" x2="260" y2="210"/><line x1="420" y1="20" x2="420" y2="210"/><line x1="580" y1="20" x2="580" y2="210"/><line x1="740" y1="20" x2="740" y2="210"/></g>
+          <g font-size="13" fill="#8790A1" text-anchor="middle"><text x="260" y="234">40%</text><text x="420" y="234">60%</text><text x="580" y="234">80%</text><text x="740" y="234">100%</text></g>
+          <g font-size="17" font-weight="600"><text x="0" y="66">Existing system</text><text x="0" y="126">Authentication gap</text><text x="0" y="186">Overall</text></g>
+          <line x1="444" y1="60" x2="516" y2="60" stroke="#ECEEF1" stroke-width="2.5"/><circle cx="444" cy="60" r="8" fill="#080A10" stroke="#ECEEF1" stroke-width="2.5"/><circle cx="516" cy="60" r="9" fill="#F4C21F"/>
+          <text x="444" y="42" font-size="14" text-anchor="middle">63</text><text x="516" y="42" font-size="14" text-anchor="middle">72</text>
+          <line x1="324" y1="120" x2="628" y2="120" stroke="#ECEEF1" stroke-width="2.5"/><circle cx="324" cy="120" r="8" fill="#080A10" stroke="#ECEEF1" stroke-width="2.5"/><circle cx="628" cy="120" r="9" fill="#F4C21F"/>
+          <text x="324" y="102" font-size="14" text-anchor="middle">48</text><text x="628" y="102" font-size="14" text-anchor="middle">86</text>
+          <line x1="548" y1="180" x2="596" y2="180" stroke="#ECEEF1" stroke-width="2.5"/><circle cx="548" cy="180" r="8" fill="#080A10" stroke="#ECEEF1" stroke-width="2.5"/><circle cx="596" cy="180" r="9" fill="#F4C21F"/>
+          <text x="548" y="162" font-size="14" text-anchor="middle">76</text><text x="596" y="162" font-size="14" text-anchor="middle">82</text>
+        </g>
+      </svg>
+    </div>
+    <p class="hn">open circle: first read · yellow: after consultant follow-up</p>
+  </div></section>
+
+  <section class="chap"><div class="wrap">
+    <span class="kick">roadmap and trade-offs</span>
+    <h2 class="display">A two-week deadline, without losing the point</h2>
+    <p class="say">A Norway-wide demo was coming. I simplified the client side from an isometric understanding map to a calm, read-only portal, and kept the ideas that mattered.</p>
+    <div class="tri">
+      <div><h3>Shipped</h3><p>Gaps, risks and assumptions in one calm view. Follow-up through a consultant call, not a form.</p></div>
+      <div><h3>Kept as principle</h3><p>Height shows what’s at stake, fill shows confidence. Codebase insight as its own signal.</p></div>
+      <div class="parked"><h3>Parked on purpose</h3><p>Scoping into MVP, backlog and blocked stayed internal, to protect the client story.</p></div>
+    </div>
+  </div></section>
+
+  <section class="chap"><div class="wrap">
+    <span class="kick">how I worked</span>
+    <h2 class="display">Designing in the same loop as the build</h2>
+    <p class="say">The design system lived in Figma with tokens mapped to shadcn/ui. Figma MCP carried it into Claude Code, which worked under a file of hard rules so it couldn’t drift. Every build went live on Vercel the same day.</p>
+  </div></section>
+
+  <section class="chap"><div class="wrap">
+    <span class="kick">what it proved</span>
+    <h2 class="display">Confidence can be designed</h2>
+    <p class="say">A shared picture of importance and certainty gave consultants and clients one thing to discuss. Reading the code surfaced gaps documents never mention. And four people took a concept to a live demo in two weeks.</p>
+    <div class="next"><b>What I’d do differently</b>Put the client portal in front of real client stakeholders earlier, before the format was locked.</div>
+    <p style="margin-top:56px"><a class="btn y" href="#work">Back to all work</a></p>
+  </div></section>
+</article>
+
+<!-- ============ CONTACT ============ -->
+<footer class="end" id="contact">
+  <div class="wrap">
+    <span class="kick">say hello</span>
+    <h2 class="display">Got messy evidence? Let’s make sense of it.</h2>
+    <div class="contact">
+      <a href="mailto:hiran.c@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><div><span>Email</span><b>hiran.c@gmail.com</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      <a href="tel:+94773725702"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><div><span>Phone</span><b>+94 77 372 5702</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      <a href="https://www.linkedin.com/in/hiranck/" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5v6M7.5 7.6v.1M11 16.5v-6M11 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><span>LinkedIn</span><b>in/hiranck</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      <a href="https://www.instagram.com/hiran.c/" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><div><span>Instagram</span><b>@hiran.c</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      <a href="https://dribbble.com/hiranck" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.2 6.6c4.3 3.8 9.7 5.2 15.5 4.2M8.4 4c3.3 4.3 6 10 7.3 16.2M3.2 13.6c4.6-3 10-3.7 14.7-.9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div><span>Dribbble</span><b>hiranck</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      <a href="https://www.behance.net/hiranck" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h5.2a2.6 2.6 0 0 1 0 5.2H3zM3 11.7h5.8a2.9 2.9 0 0 1 0 5.8H3zM3 6.5v11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 13.6h7a3.5 3.5 0 0 0-7 0 3.5 3.5 0 0 0 6.4 2M15 7.6h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><span>Behance</span><b>hiranck</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+    </div>
+    <div class="base"><span>© 2026 Hiran Karunananda</span><span>Colombo, Sri Lanka · <span id="clock">…</span> local time</span></div>
+  </div>
+</footer>
+
+<!-- scene templates for the process story (shared by desktop stage and mobile minis) -->
+<template id="scenes">
+  <svg viewBox="0 0 400 300"><!-- 0 note -->
+    <g transform="rotate(-4 200 150)"><path d="M110 60h180v150l-30 30H110z" fill="#F4C21F"/><path d="M260 240v-30h30z" fill="#C99A00"/>
+    <text x="124" y="112" font-family="Caveat,cursive" font-size="24" font-weight="600" fill="#14110A">“I type the same</text>
+    <text x="124" y="142" font-family="Caveat,cursive" font-size="24" font-weight="600" fill="#14110A">job in three times.”</text>
+    <text x="124" y="190" font-family="Caveat,cursive" font-size="20" font-weight="600" fill="#6B5200">dispatcher, night shift</text></g>
+  </svg>
+  <svg viewBox="0 0 400 300"><!-- 1 cluster -->
+    <g fill="#2B3243"><rect x="30" y="40" width="58" height="46" rx="3" transform="rotate(-6 59 63)"/><rect x="300" y="36" width="58" height="46" rx="3" transform="rotate(5 329 59)"/><rect x="40" y="200" width="58" height="46" rx="3" transform="rotate(4 69 223)"/><rect x="310" y="206" width="58" height="46" rx="3" transform="rotate(-5 339 229)"/><rect x="170" y="236" width="58" height="46" rx="3"/></g>
+    <ellipse cx="200" cy="140" rx="118" ry="80" fill="none" stroke="#F4C21F" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <g fill="#ECEEF1"><rect x="120" y="98" width="58" height="46" rx="3" transform="rotate(-5 149 121)"/><rect x="222" y="96" width="58" height="46" rx="3" transform="rotate(6 251 119)"/><rect x="160" y="150" width="58" height="46" rx="3" transform="rotate(3 189 173)"/></g>
+    <rect x="204" y="146" width="62" height="50" rx="3" fill="#F4C21F" transform="rotate(-4 235 171)"/>
+    <text x="200" y="40" text-anchor="middle" font-family="Caveat,cursive" font-size="26" font-weight="600" fill="#F4C21F">double entry, every shift</text>
+  </svg>
+  <svg viewBox="0 0 400 300"><!-- 2 tree -->
+    <g stroke="#3A4152" stroke-width="2" fill="none"><path d="M200 70v40M200 110L90 170M200 110v60M200 110l110 60M310 200l-40 50M310 200l40 50"/></g>
+    <path d="M200 70v40l110 60M310 200l40 50" stroke="#F4C21F" stroke-width="3" fill="none"/>
+    <rect x="130" y="34" width="140" height="38" rx="8" fill="#ECEEF1"/><text x="200" y="58" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="14" font-weight="600" fill="#0F131C">Less re-entry</text>
+    <g font-family="Instrument Sans,sans-serif" font-size="13" text-anchor="middle">
+      <rect x="40" y="170" width="100" height="32" rx="8" fill="#161B27" stroke="#3A4152"/><text x="90" y="191" fill="#8790A1">training</text>
+      <rect x="150" y="170" width="100" height="32" rx="8" fill="#161B27" stroke="#3A4152"/><text x="200" y="191" fill="#8790A1">templates</text>
+      <rect x="260" y="170" width="100" height="32" rx="8" fill="#F4C21F"/><text x="310" y="191" fill="#14110A" font-weight="600">auto-fill</text>
+      <rect x="226" y="250" width="88" height="30" rx="8" fill="#161B27" stroke="#3A4152"/><text x="270" y="270" fill="#8790A1">from email</text>
+      <rect x="320" y="250" width="72" height="30" rx="8" fill="#ECEEF1"/><text x="356" y="270" fill="#0F131C" font-weight="600">from TMS</text>
+    </g>
+  </svg>
+  <svg viewBox="0 0 400 300"><!-- 3 sketches -->
+    <g fill="none" stroke="#5A6172" stroke-width="2" stroke-linecap="round">
+      <rect x="24" y="60" width="104" height="160" rx="10"/><path d="M40 86h60M40 104h72M40 140h40M40 158h56"/>
+      <rect x="272" y="60" width="104" height="160" rx="10"/><path d="M288 86h50M288 108h72M288 128h72M288 148h72"/>
+    </g>
+    <g fill="none" stroke="#ECEEF1" stroke-width="2.2" stroke-linecap="round"><rect x="148" y="50" width="104" height="180" rx="10"/><path d="M164 78h70M164 100h50"/><rect x="164" y="120" width="72" height="34" rx="6"/><path d="M164 176h46"/></g>
+    <path d="M24 240l104-200M272 240l104-200" stroke="#5A6172" stroke-width="1.5"/>
+    <circle cx="200" cy="262" r="16" fill="#F4C21F"/><path d="M192 262l6 6 10-11" stroke="#14110A" stroke-width="2.6" fill="none"/>
+  </svg>
+  <svg viewBox="0 0 400 300"><!-- 4 test -->
+    <rect x="130" y="24" width="140" height="252" rx="22" fill="#161B27" stroke="#ECEEF1" stroke-width="2"/>
+    <g font-family="Instrument Sans,sans-serif"><text x="148" y="66" font-size="13" fill="#8790A1">New job</text>
+    <rect x="148" y="78" width="104" height="26" rx="6" fill="#222837"/><text x="156" y="96" font-size="12" fill="#ECEEF1">Pickup: Oslo terminal</text>
+    <rect x="148" y="112" width="104" height="26" rx="6" fill="#222837"/><text x="156" y="130" font-size="12" fill="#ECEEF1">Auto-filled from TMS</text>
+    <rect x="148" y="214" width="104" height="34" rx="17" fill="#F4C21F"/><text x="200" y="236" font-size="13" text-anchor="middle" font-weight="600" fill="#14110A">Assign driver</text></g>
+    <path d="M232 246l12 26 5-11 11-4z" fill="#ECEEF1"/>
+    <g font-family="Caveat,cursive" font-size="22" font-weight="600" fill="#F4C21F"><text x="282" y="104">4 of 5 done</text><text x="282" y="128">first try</text><text x="20" y="190">label unclear,</text><text x="20" y="212">fixed in v2</text></g>
+  </svg>
+  <svg viewBox="0 0 400 300"><!-- 5 ship -->
+    <rect x="40" y="40" width="320" height="220" rx="16" fill="#ECEEF1"/>
+    <g font-family="Instrument Sans,sans-serif"><text x="64" y="80" font-size="17" font-weight="700" fill="#0F131C">Dispatch</text>
+    <rect x="64" y="96" width="272" height="40" rx="8" fill="#FFFFFF" stroke="#D2D6DD"/><text x="78" y="121" font-size="13" fill="#0F131C">Job 4821 · Oslo → Bergen</text><rect x="276" y="106" width="48" height="20" rx="10" fill="#F4C21F"/><text x="300" y="120" font-size="11" text-anchor="middle" font-weight="600" fill="#14110A">auto</text>
+    <rect x="64" y="144" width="272" height="40" rx="8" fill="#FFFFFF" stroke="#D2D6DD"/><text x="78" y="169" font-size="13" fill="#0F131C">Job 4822 · Drammen → Oslo</text>
+    <rect x="64" y="204" width="130" height="36" rx="18" fill="#0F131C"/><text x="129" y="227" font-size="13" text-anchor="middle" font-weight="600" fill="#ECEEF1">Assign all</text>
+    <text x="214" y="227" font-size="12" fill="#5A6172">AA contrast ✓</text></g>
+  </svg>
+  <svg viewBox="0 0 400 300"><!-- 6 measure -->
+    <g stroke="#222837"><line x1="50" y1="60" x2="370" y2="60"/><line x1="50" y1="120" x2="370" y2="120"/><line x1="50" y1="180" x2="370" y2="180"/><line x1="50" y1="240" x2="370" y2="240"/></g>
+    <path d="M50 90 L110 96 L170 92 L220 150 L270 196 L320 206 L370 210" fill="none" stroke="#F4C21F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="200" y1="44" x2="200" y2="250" stroke="#ECEEF1" stroke-dasharray="4 5"/>
+    <g font-family="Instrument Sans,sans-serif" font-size="13" fill="#8790A1"><text x="50" y="270">before</text><text x="370" y="270" text-anchor="end">after release</text><text x="206" y="54" fill="#ECEEF1">shipped</text></g>
+    <text x="236" y="140" font-family="Caveat,cursive" font-size="26" font-weight="600" fill="#F4C21F">re-entry time</text>
+    <text x="236" y="164" font-family="Caveat,cursive" font-size="26" font-weight="600" fill="#F4C21F">going down</text>
+  </svg>
+</template>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desk = window.matchMedia('(min-width: 901px)');
+
+  /* header + menu */
+  var top = document.getElementById('top'), btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Menu'; });
+  nav.addEventListener('click', function(e){ if(e.target.tagName === 'A'){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'Menu'; }});
+
+  /* "messy" letters straighten as you scroll */
+  var messy = document.getElementById('messy'), letters = [], t = messy.textContent; messy.textContent = '';
+  for (var i = 0; i < t.length; i++){
+    var s = document.createElement('i'); s.textContent = t[i] === ' ' ? '\u00a0' : t[i];
+    var a = Math.sin(i*12.9898)*43758.5453; a -= Math.floor(a);
+    var b = Math.sin(i*78.233)*12543.12; b -= Math.floor(b);
+    s._r = (a-.5)*14; s._y = (b-.5)*.12; messy.appendChild(s); letters.push(s);
+  }
+  function straighten(){
+    var p = reduce ? 1 : Math.min(1, window.scrollY / (window.innerHeight*0.35));
+    letters.forEach(function(s){ s.style.transform = 'translateY('+(s._y*(1-p))+'em) rotate('+(s._r*(1-p))+'deg)'; });
+  }
+
+  /* process story */
+  var tpl = document.getElementById('scenes').content.querySelectorAll('svg');
+  var stage = document.getElementById('stage'), steps = [].slice.call(document.querySelectorAll('.step'));
+  var dots = document.getElementById('dots'), fill = document.getElementById('fill'), chip = document.getElementById('chip');
+  var N = steps.length, scenes = [];
+  for (var k = 0; k < N; k++){
+    var sc = document.createElement('div'); sc.className = 'scene'; sc.appendChild(tpl[k].cloneNode(true)); stage.appendChild(sc); scenes.push(sc);
+    var d = document.createElement('span'); d.className = 'dot'; d.style.left = (k/(N-1)*100)+'%'; dots.appendChild(d);
+    var mini = steps[k].querySelector('.mini'); var m = tpl[k].cloneNode(true); m.setAttribute('role','img'); m.setAttribute('aria-label', steps[k].querySelector('h3').textContent); mini.appendChild(m);
+  }
+  var dotEls = [].slice.call(dots.children), current = -1;
+  function show(i){
+    if (i === current) return; current = i;
+    scenes.forEach(function(s, j){ s.classList.toggle('on', j === i); });
+    steps.forEach(function(s, j){ s.classList.toggle('on', j === i); });
+    dotEls.forEach(function(d, j){ d.classList.toggle('on', j <= i); });
+    fill.style.width = (i/(N-1)*100)+'%'; chip.style.left = (i/(N-1)*100)+'%';
+  }
+  show(0);
+  function pickStep(){
+    if (!desk.matches) return;
+    var mid = window.innerHeight*0.5, best = 0, bestD = 1e9;
+    steps.forEach(function(s, j){ var r = s.getBoundingClientRect(); var c = r.top + r.height/2; var dd = Math.abs(c - mid); if (dd < bestD){ bestD = dd; best = j; } });
+    show(best);
+  }
+
+  var ticking = false;
+  function onScroll(){
+    top.classList.toggle('scrolled', window.scrollY > 10);
+    if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; if (!document.body.classList.contains('case')){ straighten(); pickStep(); } }); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  straighten(); onScroll();
+
+  /* Colombo clock */
+  function clock(){ try { document.getElementById('clock').textContent = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit'}).format(new Date()); } catch(e){} }
+  clock(); setInterval(clock, 30000);
+
+  /* routing: #engineering-intelligence shows the case study */
+  var CASE = 'engineering-intelligence';
+  function route(){
+    var h = location.hash.slice(1), isCase = h === CASE, was = document.body.classList.contains('case');
+    document.body.classList.toggle('case', isCase);
+    if (isCase && !was){ window.scrollTo(0,0); document.title = 'Making discovery visible · Hiran Karunananda'; }
+    if (!isCase){
+      document.title = 'Hiran Karunananda · Research-led product designer';
+      if (was){ var el = h && document.getElementById(h); requestAnimationFrame(function(){ if (el) el.scrollIntoView(); else window.scrollTo(0,0); onScroll(); }); }
+    }
+  }
+  window.addEventListener('hashchange', route); route();
+})();
+</script>
+</body>
+</html>
