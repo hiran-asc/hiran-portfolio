@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hiran Karunananda · Research-led product designer</title>
-<meta name="description" content="Hiran Karunananda turns messy evidence into products people trust. Research-led product design for teams that want to build the right thing.">
+<title>Hiran Karu · Research-led product designer</title>
+<meta name="description" content="Hiran Karu turns messy evidence into products people trust. Research-led product design for teams that want to build the right thing.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -93,7 +93,7 @@ a{color:inherit}
 .btn.o:hover{border-color:var(--bone)}
 
 /* section scaffolding */
-.sec{padding:clamp(110px,13vw,180px) 0}
+.sec{padding:clamp(64px,8vw,112px) 0}
 .h2{font-size:clamp(40px,5vw,72px)}
 .kick{font-family:var(--hand);font-size:28px;color:var(--yellow);line-height:1;display:block;margin-bottom:14px;transform:rotate(-2deg);transform-origin:left}
 .intro{color:var(--soft);max-width:30em;margin-top:22px;font-size:19px}
@@ -174,10 +174,99 @@ a{color:inherit}
 .contact a:hover svg:not(.ci){opacity:1;transform:translate(2px,-2px)}
 .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:80px;font-size:14px;color:#646C7C}
 
+
+/* skills strip */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg-2);padding:18px 0;margin-top:clamp(40px,5vw,70px)}
+.marq-in{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .marq-in{animation-play-state:paused}
+.marq-set{display:flex;align-items:center;flex:none}
+.marq span{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(20px,2.2vw,30px);color:var(--bone);white-space:nowrap;padding:0 26px}
+.marq i{font-style:normal;color:var(--yellow);font-size:clamp(14px,1.4vw,18px)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq-in{animation:none}}
+
+
+
+
+
+
+
+/* business row */
+.biz{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);counter-reset:b}
+.biz li{position:relative;counter-increment:b}
+.biz li:not(:last-child)::after{content:"";position:absolute;top:27px;left:66px;right:calc(clamp(14px,2vw,28px)*-1 + 6px);border-top:2px dashed #3A4152}
+.biz .bi{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line);color:var(--yellow)}
+.biz .bi svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.biz b{display:block;margin-top:18px;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(17px,1.5vw,20px);line-height:1.2;color:var(--bone)}
+.biz li>span:last-child{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:var(--soft)}
+@media (max-width:1000px){.biz{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.biz li:nth-child(2)::after{display:none}}
+@media (max-width:600px){.biz{grid-template-columns:repeat(2,minmax(0,1fr))}.biz li::after{display:none!important}}
+
+/* timeline: sticky notes on a string */
+.notes{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.sn{position:relative;padding-top:30px}
+.sn::before{content:"";position:absolute;top:8px;left:calc(clamp(14px,2vw,26px)/-2);right:calc(clamp(14px,2vw,26px)/-2);height:2px;background:#3A4152}
+.sn .pin{position:absolute;left:50%;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--mist);box-shadow:0 2px 0 rgba(0,0,0,.45);z-index:2}
+.sn .paper{background:#E9E6DD;color:#14110A;padding:clamp(14px,1.4vw,20px) clamp(12px,1.3vw,18px) clamp(18px,1.8vw,24px);min-height:clamp(120px,11vw,150px);transform:rotate(var(--r));transform-origin:50% 0;box-shadow:0 10px 18px rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.2)}
+.sn.now .paper{background:var(--yellow)}.sn.now .pin{background:var(--bone)}
+.sn .hy{display:block;font-family:var(--hand);font-size:clamp(26px,2.5vw,36px);line-height:1;color:#3B3426;white-space:nowrap}
+.sn .paper b{display:block;margin-top:10px;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(17px,1.55vw,21px);line-height:1.2;color:#14110A}
+.sn .co{margin:16px 0 0;padding:0 2px;font-size:clamp(14px,1.1vw,15px);line-height:1.45;color:var(--soft)}
+.flags{display:inline-flex;gap:5px;vertical-align:-2px;margin-left:4px}
+.flag{width:20px;height:13px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15);display:block}
+@media (max-width:1000px){.notes{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}}
+@media (max-width:600px){
+  .notes{display:flex;flex-direction:column-reverse;gap:26px;padding-left:30px;position:relative}
+  .notes::before{content:"";position:absolute;left:8px;top:6px;bottom:30px;width:2px;background:#3A4152}
+  .sn{padding-top:0}.sn::before{display:none}
+  .sn .pin{left:-29px;top:20px;margin-left:0}
+  .sn .paper{min-height:0;transform:rotate(calc(var(--r)*.5));transform-origin:0 50%}
+  .sn .paper b{font-size:19px}
+}
+
+/* words */
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(36px,4vw,56px)}
+.w{margin:0;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.w blockquote{margin:0;font-size:17px;line-height:1.6;color:var(--bone)}
+.w figcaption{display:flex;gap:14px;align-items:center;border-top:1px dashed #3A4152;padding-top:16px;font-size:14.5px;color:var(--mist);line-height:1.45}
+.w figcaption b{display:block;color:var(--bone);font-weight:600;font-size:15.5px}
+.w figcaption span{display:block}.w .when{color:var(--yellow);margin-top:4px;font-size:13.5px}
+.w .av{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover;border:2px solid var(--line)}
+.words-more{margin-top:22px}.words-more a{color:var(--soft);text-decoration:underline;text-underline-offset:4px}.words-more a:hover{color:var(--yellow)}
+@media (max-width:900px){.words{grid-template-columns:1fr}}
+
+
+/* page transition between home and case studies */
+main,#cs,#cq{transition:opacity .28s ease,transform .28s ease}
+body.pt-out main,body.pt-out #cs,body.pt-out #cq{opacity:0;transform:translateY(10px)}
+body::after{content:"";position:fixed;left:0;top:0;height:3px;width:0;background:var(--yellow);z-index:999;opacity:0;pointer-events:none}
+body.pt-out::after{opacity:1;animation:ptbar .5s ease-out forwards}
+@keyframes ptbar{from{width:0}to{width:78%}}
+@media (prefers-reduced-motion:reduce){main,#cs,#cq{transition:none}body.pt-out::after{display:none}}
+
 /* case study */
 #cs{display:none}
 body.case #home{display:none}
 body.case #cs{display:block}
+#cq{display:none}
+body.case-q #home{display:none}
+body.case-q #cq{display:block}
+.lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border:1.5px dashed #3A4152;border-radius:9px}
+.lens div{padding:14px 16px;border-left:1.5px dashed #3A4152}.lens div:first-child{border-left:0}
+.lens dt{font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.lens dd{margin:8px 0 0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.cmt{list-style:none;margin-top:4px}
+.cmt li{padding:10px 0;border-top:1px dashed #3A4152;font-size:15px;line-height:1.5}
+.cmt li:first-child{border-top:0;padding-top:2px}
+.note>b+.cmt li:first-child{padding-top:2px}
+.note .cmt{margin-top:10px}
+.cmt span{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;border:1px solid #3A4152;color:var(--g7);padding:3px 6px;border-radius:3px;margin-right:8px;vertical-align:1px}
+.cmt .me{color:var(--ink)}.cmt .me span{background:var(--yellow);border-color:var(--yellow);color:#14110A}
+.round .fb+.fb{margin-top:10px}
+.go{color:var(--on-yellow,#14110A);background:var(--yellow);border-color:var(--yellow);border-style:solid;text-decoration:none;font-weight:600}
+.go:hover{filter:brightness(1.08)}
+@media (max-width:900px){.lens{grid-template-columns:repeat(2,minmax(0,1fr))}.lens div:nth-child(3){border-left:0}.lens div:nth-child(n+3){border-top:1.5px dashed #3A4152}}
+@media (max-width:520px){.lens{grid-template-columns:1fr}.lens div{border-left:0}.lens div+div{border-top:1.5px dashed #3A4152}}
 .cs-hero{padding:clamp(60px,8vw,110px) 0 clamp(40px,5vw,70px)}
 .back{display:inline-flex;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:16px}
 .back:hover{color:var(--yellow)}
@@ -346,9 +435,9 @@ body.case #cs{display:block}
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#about" aria-label="Hiran Karunananda, back to top">
+    <a class="brand" href="#about" aria-label="Hiran Karu, back to top">
       <svg class="note-logo" aria-hidden="true"><use href="#note"/></svg>
-      <span class="brand-name">Hiran Karunananda</span>
+      <span class="brand-name">Hiran Karu</span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
@@ -363,7 +452,7 @@ body.case #cs{display:block}
 <main id="home">
   <!-- ============ ABOUT / HERO ============ -->
   <section class="hero" id="about" aria-labelledby="hero-h">
-    <img class="photo" src="assets/portrait.jpg" alt="Hiran Karunananda, smiling with arms crossed, in a navy and teal striped polo" width="900" height="963" fetchpriority="high">
+    <img class="photo" src="assets/portrait.jpg" alt="Hiran Karu, smiling with arms crossed, in a navy and teal striped polo" width="900" height="963" fetchpriority="high">
     <div class="wrap">
       <h1 class="display" id="hero-h"><span class="vh">Turning messy evidence into products people trust.</span>
         <span class="ln" aria-hidden="true"><span>Turning</span></span>
@@ -371,7 +460,7 @@ body.case #cs{display:block}
         <span class="ln" aria-hidden="true"><span>into products</span></span>
         <span class="ln" aria-hidden="true"><span class="under">people trust.<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14C60 6 140 4 297 9"/></svg></span></span>
       </h1>
-      <p class="lede"><b>Hiran Karunananda</b> is a UX and product design lead who specializes in user research, making complex products simple, and AI-powered design workflows that help teams build the right thing faster and drive business results. Twenty years across Sweden, the UK, the US and Australia.</p>
+      <p class="lede"><b>Hiran Karu</b> is a UX and product design lead who specializes in user research, making complex products simple, and AI-powered design workflows that help teams build the right thing faster and drive business results. Twenty years across Sweden, the UK, the US and Australia.</p>
       <div class="acts">
         <a class="btn y" href="#work">See the work</a>
         <a class="btn o" href="#contact">Get in touch</a>
@@ -379,38 +468,11 @@ body.case #cs{display:block}
     </div>
   </section>
 
-  <!-- ============ VALUE ============ -->
-  <section class="sec" aria-labelledby="value-h" style="padding-top:clamp(60px,7vw,100px)">
-    <div class="wrap">
-      <span class="kick">what you get</span>
-      <h2 class="display h2" id="value-h">What changes when<br>I join your team</h2>
-      <div class="value-grid">
-        <div class="v">
-          <h3>Fewer wasted sprints</h3>
-          <p>Ideas meet real users before they meet engineering, so the team builds what has already been tested.</p>
-          <p class="how"><b>How:</b> dual-track discovery, prototype testing, usability benchmarks</p>
-        </div>
-        <div class="v">
-          <h3>Decisions people can stand behind</h3>
-          <p>Research becomes clear insights, ranked opportunities and measures the whole team can see and challenge.</p>
-          <p class="how"><b>How:</b> Jobs to Be Done, opportunity solution trees, North Star and HEART metrics</p>
-        </div>
-        <div class="v">
-          <h3>Design that scales without breaking</h3>
-          <p>Systems, accessibility and privacy are there from the first screen, not patched in after launch.</p>
-          <p class="how"><b>How:</b> design systems and tokens, WCAG 2.2, GDPR and privacy by design</p>
-        </div>
-        <div class="v">
-          <h3>AI that multiplies the team</h3>
-          <p>Agents take the heavy lifting, people keep the judgment. Faster cycles, same standards.</p>
-          <p class="how"><b>How:</b> agentic design-to-code workflows, AI-assisted synthesis with human review</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ============ STRIP ============ -->
+  <div class="marq" role="region" aria-label="Focus areas"><div class="marq-in"><div class="marq-set"><span>User research</span><i aria-hidden="true">✦</i><span>Product strategy</span><i aria-hidden="true">✦</i><span>Agentic UX</span><i aria-hidden="true">✦</i><span>Design systems</span><i aria-hidden="true">✦</i><span>Data visualisation</span><i aria-hidden="true">✦</i><span>Funnel optimisation</span><i aria-hidden="true">✦</i><span>Design to code</span><i aria-hidden="true">✦</i><span>Accessibility</span><i aria-hidden="true">✦</i><span>Workshop facilitation</span><i aria-hidden="true">✦</i></div><div class="marq-set" aria-hidden="true"><span>User research</span><i aria-hidden="true">✦</i><span>Product strategy</span><i aria-hidden="true">✦</i><span>Agentic UX</span><i aria-hidden="true">✦</i><span>Design systems</span><i aria-hidden="true">✦</i><span>Data visualisation</span><i aria-hidden="true">✦</i><span>Funnel optimisation</span><i aria-hidden="true">✦</i><span>Design to code</span><i aria-hidden="true">✦</i><span>Accessibility</span><i aria-hidden="true">✦</i><span>Workshop facilitation</span><i aria-hidden="true">✦</i></div></div></div>
 
   <!-- ============ WORK ============ -->
-  <section class="sec" id="work" aria-labelledby="work-h" style="padding-top:0">
+  <section class="sec" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="work-top">
         <div><span class="kick">proof</span><h2 class="display h2" id="work-h">Selected work</h2></div>
@@ -486,7 +548,7 @@ body.case #cs{display:block}
       </article>
 
       <ul class="rows" aria-label="More projects">
-        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Energy</span><h3>Qurrent: one clear view of a renewable grid’s moving parts</h3></div><span class="soon">Case study soon</span></li>
+        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Energy</span><h3>Qurrent: one clear view of a renewable grid’s moving parts</h3></div><a class="soon go" href="#qurrent">Read case study →</a></li>
         <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 12.5h2.5l1.2-2.4 1.8 4.4 1.3-2h2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Healthcare</span><h3>AIM Dermalyser: a melanoma-detection app built for clinical studies</h3></div><span class="soon">Case study soon</span></li>
         <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>AI practice · retail and hospitality</span><h3>A design-to-code workflow that lets a POS team test ideas before code</h3></div><span class="soon">Case study soon</span></li>
         <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M7 14.5h4" stroke="currentColor" stroke-width="1.7"/></svg>FinTech · USA</span><h3>Intuit QuickBooks: training and certification that feels like one product</h3></div><span class="soon">Case study soon</span></li>
@@ -495,9 +557,18 @@ body.case #cs{display:block}
   </section>
 
   <!-- ============ PROCESS ============ -->
+  <!-- ============ BUSINESS ============ -->
+  <section class="sec" id="business" aria-labelledby="biz-h" style="padding-top:0">
+    <div class="wrap">
+      <span class="kick">with product and business</span>
+      <h2 class="display h2" id="biz-h">How I work with<br>product teams</h2>
+      <ol class="biz"><li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><b>Start from the goal</b><span>The business outcome comes first, not the screen.</span></li><li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><b>Bets with a signal</b><span>Each idea names what should change and how we’ll know.</span></li><li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg></span><b>In the PO’s rhythm</b><span>Reviews in their cadence, decisions beside the frames.</span></li><li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M12 4l0 3"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><b>Trade-offs in the open</b><span>Options side by side. The PO makes the call.</span></li></ol>
+    </div>
+  </section>
+
   <section class="sec" id="process" aria-labelledby="proc-h" style="padding-top:0">
     <div class="wrap">
-      <span class="kick">how I work</span>
+      <span class="kick">my process</span>
       <h2 class="display h2" id="proc-h">Follow one idea,<br>from note to number</h2>
       <p class="intro">Every product decision I make can be traced back to something a real person said. Here’s the journey, using a logistics dispatch tool as the example.</p>
 
@@ -518,6 +589,14 @@ body.case #cs{display:block}
           <li class="step" data-i="6"><span class="n">7 · Measure</span><h3>The note becomes a number</h3><p>Re-entry time drops. The metric tells us it worked, and points to what we learn next.</p><p class="fw"><b>Methods:</b> North Star metric, HEART, session analytics</p><div class="mini"></div></li>
         </ol>
       </div>
+    </div>
+  </section>
+  <!-- ============ TIMELINE ============ -->
+  <section class="sec" id="timeline" aria-labelledby="tl-h" style="padding-top:0">
+    <div class="wrap">
+      <span class="kick">twenty years</span>
+      <h2 class="display h2" id="tl-h">A short timeline</h2>
+      <ol class="notes"><li class="sn" style="--r:-2.5deg"><span class="pin" aria-hidden="true"></span><div class="paper"><span class="hy">2004</span><b>Where it began</b></div><p class="co">Early career in UI and web design</p></li><li class="sn" style="--r:1.8deg"><span class="pin" aria-hidden="true"></span><div class="paper"><span class="hy">2006</span><b>Senior UI Engineer</b></div><p class="co">Teamwork Technology <span class="flags"><svg class="flag" viewBox="0 0 16 10" role="img" aria-label="Sweden"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg><svg class="flag" viewBox="0 0 60 30" role="img" aria-label="Australia"><rect width="60" height="30" fill="#012169"/><g transform="scale(.5)"><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g><g fill="#fff"><circle cx="15" cy="23" r="3"/><circle cx="45" cy="6" r="1.6"/><circle cx="39" cy="14" r="1.6"/><circle cx="51" cy="12" r="1.6"/><circle cx="45" cy="25" r="1.8"/><circle cx="48" cy="17" r="1"/></g></svg></span></p></li><li class="sn" style="--r:-1.2deg"><span class="pin" aria-hidden="true"></span><div class="paper"><span class="hy">2011</span><b>Senior UX Designer</b></div><p class="co">Volume <span class="flags"><svg class="flag" viewBox="0 0 60 30" role="img" aria-label="United Kingdom"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></span></p></li><li class="sn" style="--r:2.2deg"><span class="pin" aria-hidden="true"></span><div class="paper"><span class="hy">2017</span><b>Lead UX Engineer</b></div><p class="co">CogCom · a Volume company</p></li><li class="sn now" style="--r:-1.8deg"><span class="pin" aria-hidden="true"></span><div class="paper"><span class="hy">2021 – now</span><b>Head of UX/UI</b></div><p class="co">Ascentic · software consultancy <span class="flags"><svg class="flag" viewBox="0 0 16 10" role="img" aria-label="Sweden"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg></span></p></li></ol>
     </div>
   </section>
 </main>
@@ -679,8 +758,143 @@ body.case #cs{display:block}
     <p style="margin-top:48px"><a class="btn ink" href="#work">Back to all work</a></p>
   </div></section>
 
-  <dialog class="lb" aria-label="Enlarged wireframe"><button class="lb-x" type="button" aria-label="Close">Close</button><img alt=""></dialog>
 </article>
+
+<!-- ============ CASE STUDY: QURRENT ============ -->
+<article id="cq" class="wf" aria-labelledby="cq-h">
+  <header class="wf-head"><div class="wrap">
+    <a class="back" href="#work"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
+    <p class="crumb">Qurrent <span>/</span> Customer platform <span>/</span> Site and portfolio views</p>
+    <h1 class="display" id="cq-h">Making grid revenue readable</h1>
+    <p class="lead">Qurrent turns batteries, solar and wind into a virtual power plant and pays owners for helping balance the grid. I redesigned the customer portal so an owner can see what their asset did, what it earned and why.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Product designer, UX and UI</dd></div>
+      <div><dt>Worked with</dt><dd>Product owner, business stakeholders, engineering</dd></div>
+      <div><dt>When</dt><dd>2025 to 2026, through Ascentic</dd></div>
+      <div><dt>Scope</dt><dd>Site page, financials, scheduling, all sites, onboarding</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Methods">
+      <li>Stakeholder reviews</li><li>Data visualisation</li><li>Information architecture</li><li>Layout options</li><li>Empty states</li><li>Design system</li>
+    </ul>
+    <dl class="lens" aria-label="Business lens">
+      <div><dt>Goal</dt><dd>Owners trust the payout and keep connecting assets</dd></div>
+      <div><dt>Signal</dt><dd>Every review came back to frequency, charge and revenue per service</dd></div>
+      <div><dt>Trade-off</dt><dd>Grid-level detail vs a page an owner reads in a minute</dd></div>
+      <div><dt>My call</dt><dd>One site page that adapts to the asset, and money marked final or not</dd></div>
+    </dl>
+  </div></header>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">01 · The business</p>
+    <h2>Owners get paid for work they never see</h2>
+    <p class="txt">An asset is connected, validated, bid into balancing markets like FCR and mFFR, optimised, then paid for participating. All of it happens out of sight. <mark>If the portal can't explain a payout, the owner calls support, or stops connecting.</mark></p>
+    <div class="pair">
+      <figure class="shot"><img src="assets/q/portfolio23.jpg" alt="Earlier portfolio overview: total revenue, capacity contributed, average price and capacity contribution, above a table of energy sites and a map" loading="lazy"><figcaption>Where we started. Totals and a table, but no story behind the money.</figcaption></figure>
+      <aside class="note"><b>My read</b>An owner needs three answers: is my asset working right now, what did it earn, and is that number final. The old overview gave totals, but none of those three on one screen.</aside>
+    </div>
+    <div class="figs">
+      <div><b>1 GW+</b><span>connected to the virtual power plant</span></div>
+      <div><b>4</b><span>tabs per site: overview, financial, scheduling, site data</span></div>
+      <div><b>3</b><span>asset types: battery, solar, hybrid</span></div>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">02 · Data into decisions</p>
+    <h2>Turning grid signals into something an owner can read</h2>
+    <p class="txt">Each chart started as a question in review. I kept the threads next to the frames, because the trade-offs live there.</p>
+
+    <div class="pair">
+      <figure class="shot"><img src="assets/q/sitedata.jpg" alt="Site data tab: energy flow between PV, battery, grid and load, a grid frequency gauge at 50.0 Hz, site load gauge, battery state of charge with forecast range, and PV output" loading="lazy"><figcaption>Site data. Live flow, frequency as a gauge, charge with a forecast range.</figcaption></figure>
+      <aside class="note"><b>Review thread</b>
+        <ul class="cmt">
+          <li><span>PO</span>Frequency should be a gauge. Green in the normal band, yellow at the edges, red beyond.</li>
+          <li><span>PO</span>No forecast in power. Actual stops where forecast begins, and forecast is a range.</li>
+          <li><span>PO</span>Battery shows current charge, solar shows current power.</li>
+          <li class="me"><span>Me</span>Start from green and end with red.</li>
+          <li><span>Why</span>An engineer reads 50.0 Hz. An owner reads green. The gauge gives both.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="pair">
+      <figure class="shot"><img src="assets/q/finance.jpg" alt="Financial data tab: revenue split by service, battery usage breakdown, consumed vs produced energy, and stacked bars of revenue and quantity per service by hour" loading="lazy"><figcaption>Financial data. Revenue and quantity, split the same way.</figcaption></figure>
+      <aside class="note"><b>Review thread</b>
+        <ul class="cmt">
+          <li><span>Stakeholder</span>Per service. Make it one card. Sum the selected dates.</li>
+          <li><span>PO</span>Split bars per service, like the revenue charts. All four.</li>
+          <li><span>Why</span>Same split, same colours, every chart. Learn it once, read it everywhere.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="pair">
+      <figure class="shot"><img src="assets/q/revenue.jpg" alt="Four revenue chart states: verified hourly, verified daily, estimated with dashed outlines, and a mixed view with a cut-off date marker" loading="lazy"><figcaption>Verified, estimated and cut-off. Money that isn't final shouldn't look final.</figcaption></figure>
+      <aside class="note"><b>The trust problem</b>Settlement lags. Showing an estimate as a solid bar promises money that may change. I drew estimates as dashed outlines and marked the cut-off date where verified ends.
+        <ul class="cmt">
+          <li><span>PO</span>Can estimates use only opacity instead of white with a dotted outline?</li>
+          <li><span>Open</span>How loud should “not final yet” be?</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="pair">
+      <figure class="shot"><img src="assets/q/schedule.jpg" alt="Scheduling tab: scheduled capacity up and down, scheduled energy up and down per service by hour, with hatched bars for reduced availability" loading="lazy"><figcaption>Scheduling. What the asset is committed to, hour by hour.</figcaption></figure>
+      <aside class="note"><b>Review thread</b>
+        <ul class="cmt">
+          <li><span>Stakeholder</span>Show the quantity participated in the market.</li>
+          <li><span>Why</span>Hatched bars for reduced availability, so a gap reads as planned, not broken.</li>
+        </ul>
+      </aside>
+    </div>
+  </div></section>
+
+  <section class="wf-sec dark-band"><div class="wrap">
+    <p class="num">03 · Trade-offs</p>
+    <h2>Six ways to show all sites</h2>
+    <p class="txt">From list to map, on one board. Cards scan fast at three sites. Tables hold up at thirty. The PO and I argued it in comments, not slides.</p>
+    <div class="duo">
+      <figure class="shot"><img src="assets/q/opt1.jpg" alt="Option 1: list of site cards with power, month-to-date revenue, asset count and BTM or FTM chips, and an incomplete setup warning" loading="lazy"><figcaption>Option 1. Rows with the three numbers owners ask for.</figcaption></figure>
+      <figure class="shot"><img src="assets/q/opt4.jpg" alt="Option 4: dark site list beside a map with a pop-up card for one site" loading="lazy"><figcaption>Option 4. Map first. Nice for three sites, noisy for thirty.</figcaption></figure>
+    </div>
+    <div class="round">
+      <p class="rlab">Comment thread · All sites</p>
+      <p class="fb"><b>Me</b>Do you want to replace the cards with a table, or put the table inside each card? We could fold service status into the tiles.</p>
+      <p class="fb"><b>PO</b>Table. Asset, service, status. Then another table below for status, as we discussed.</p>
+    </div>
+    <figure class="shot wide"><img src="assets/q/opt6.jpg" alt="Option 6 at 1920 pixels wide: the list layout stretched on a large screen" loading="lazy"><figcaption>Option 6 checked at 1920px. Rows stay readable, space stays honest.</figcaption></figure>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">04 · Systems, not screens</p>
+    <h2>One site page, three kinds of asset</h2>
+    <p class="txt">Batteries, solar and hybrid sites share one page. The asset type decides the headline number, so nobody gets an empty chart.</p>
+    <ul class="rules">
+      <li><b>Battery</b> leads with current charge and its forecast range</li>
+      <li><b>Solar</b> leads with current power output</li>
+      <li><b>Hybrid</b> shows both, in the same energy flow</li>
+      <li><b>2026 redesign</b> kept the current brand language, so the build reused what existed</li>
+    </ul>
+    <div class="duo">
+      <figure class="shot"><img src="assets/q/firsttime.jpg" alt="First time: Welcome to Qurrent, what a site is, create your first site, and how it works in three steps, connect, orchestrate, trade" loading="lazy"><figcaption>No sites yet. The empty state explains the business model in three steps.</figcaption></figure>
+      <figure class="shot"><img src="assets/q/claim.jpg" alt="Claim asset dialog over the portfolio overview" loading="lazy"><figcaption>Claiming an asset. The first action, kept to one dialog.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">05 · Where it landed</p>
+    <h2>Decided, held as principle, still open</h2>
+    <div class="tri3">
+      <div><p class="rlab">Decided with the PO</p><p>Frequency as a banded gauge. Forecast as a range. Per-service split on every chart. Status as a table.</p></div>
+      <div><p class="rlab">Kept as principle</p><p>Verified and estimated never look the same. The asset type picks the headline number.</p></div>
+      <div class="parked"><p class="rlab">Still open</p><p>Opacity or outline for estimates. Cards or tables once owners pass a handful of sites.</p></div>
+    </div>
+    <p class="fb"><b>Next time</b>I'd put the revenue view in front of a few owners, not only the PO and ops, to check that “estimated” reads the way we meant.</p>
+    <p style="margin-top:48px"><a class="btn ink" href="#work">Back to all work</a></p>
+  </div></section>
+</article>
+
+<dialog class="lb" aria-label="Enlarged screen"><button class="lb-x" type="button" aria-label="Close">Close</button><img alt=""></dialog>
 
 <!-- ============ CONTACT ============ -->
 <footer class="end" id="contact">
@@ -695,7 +909,7 @@ body.case #cs{display:block}
       <a href="https://dribbble.com/hiranck" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.2 6.6c4.3 3.8 9.7 5.2 15.5 4.2M8.4 4c3.3 4.3 6 10 7.3 16.2M3.2 13.6c4.6-3 10-3.7 14.7-.9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div><span>Dribbble</span><b>hiranck</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
       <a href="https://www.behance.net/hiranck" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h5.2a2.6 2.6 0 0 1 0 5.2H3zM3 11.7h5.8a2.9 2.9 0 0 1 0 5.8H3zM3 6.5v11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 13.6h7a3.5 3.5 0 0 0-7 0 3.5 3.5 0 0 0 6.4 2M15 7.6h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><span>Behance</span><b>hiranck</b></div><svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
     </div>
-    <div class="base"><span>© 2026 Hiran Karunananda</span><span>Colombo, Sri Lanka · <span id="clock">…</span> local time</span></div>
+    <div class="base"><span>© 2026 Hiran Karu</span><span>Colombo, Sri Lanka · <span id="clock">…</span> local time</span></div>
   </div>
 </footer>
 
@@ -814,7 +1028,7 @@ body.case #cs{display:block}
   var ticking = false;
   function onScroll(){
     top.classList.toggle('scrolled', window.scrollY > 10);
-    if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; if (!document.body.classList.contains('case')){ straighten(); pickStep(); } }); }
+    if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; if (!document.body.classList.contains('case') && !document.body.classList.contains('case-q')){ straighten(); pickStep(); } }); }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
@@ -841,16 +1055,24 @@ body.case #cs{display:block}
 
   /* radar: respect reduced motion for the SMIL sweep */
   if (reduce) document.querySelectorAll('.radar').forEach(function(r){ try{ r.pauseAnimations(); }catch(e){} });
-  /* routing: #engineering-intelligence shows the case study */
-  var CASE = 'engineering-intelligence';
+  /* routing: each case study has its own hash */
+  var CASES = {'engineering-intelligence':{cls:'case',pre:'ei-',title:'Making discovery visible'}, 'qurrent':{cls:'case-q',pre:'q-',title:'Making grid revenue readable'}};
+  var homeY = 0, first = true, root = document.documentElement;
+  function jump(y, el){ if (el) el.scrollIntoView({behavior:'instant', block:'start'}); else window.scrollTo({top:y, left:0, behavior:'instant'}); }
   function route(){
-    var h = location.hash.slice(1), isCase = h === CASE || h.indexOf('ei-') === 0, was = document.body.classList.contains('case');
-    document.body.classList.toggle('case', isCase);
-    if (isCase){ document.title = 'Making discovery visible · Hiran Karunananda'; var t = h !== CASE && document.getElementById(h); if (t) requestAnimationFrame(function(){ t.scrollIntoView(); }); else if (!was) window.scrollTo(0,0); }
-    if (!isCase){
-      document.title = 'Hiran Karunananda · Research-led product designer';
-      if (was){ var el = h && document.getElementById(h); requestAnimationFrame(function(){ if (el) el.scrollIntoView(); else window.scrollTo(0,0); onScroll(); }); }
+    var h = location.hash.slice(1), cur = null, prev = null;
+    Object.keys(CASES).forEach(function(k){ var c = CASES[k]; if (h === k || h.indexOf(c.pre) === 0) cur = k; if (document.body.classList.contains(c.cls)) prev = k; });
+    var target = (cur && h !== cur) || (!cur && h) ? document.getElementById(h) : null;
+    if (cur === prev){ if (cur && target) jump(0, target); first = false; return; }      /* same view: plain anchor */
+    function apply(){
+      if (!prev) homeY = window.scrollY;                                   /* leaving home: remember where we were */
+      Object.keys(CASES).forEach(function(k){ document.body.classList.toggle(CASES[k].cls, k === cur); });
+      if (cur){ document.title = CASES[cur].title + ' · Hiran Karu'; jump(0, target); }
+      else { document.title = 'Hiran Karu · Research-led product designer'; if (h === 'work' && homeY) jump(homeY); else jump(0, target); onScroll(); }
     }
+    if (first || reduce){ first = false; apply(); return; }
+    document.body.classList.add('pt-out');
+    setTimeout(function(){ apply(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.remove('pt-out'); }); }); }, 220);
   }
   window.addEventListener('hashchange', route); route();
 })();
