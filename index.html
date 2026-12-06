@@ -236,13 +236,184 @@ a{color:inherit}
 @media (max-width:900px){.words{grid-template-columns:1fr}}
 
 
+
+
+/* icons, flow diagram, hero photo */
+.ci{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--bg-2);border:1px solid var(--line);color:var(--yellow)}
+.ci svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chal.ic li{display:flex;gap:18px;align-items:flex-start;padding-left:0}
+.chal.ic li::before{display:none}
+.chal.ic li>div{padding-top:8px}
+.prin .ci{margin-bottom:16px}
+.cs-hero{margin:30px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);max-width:1100px;height:clamp(220px,30vw,420px);position:relative}
+.cs-hero img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover}
+.flow{margin:28px 0 8px;display:grid;gap:14px;max-width:1100px}
+.frow{display:flex;align-items:stretch;gap:0;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);position:relative}
+.frow.bad{border-style:dashed}
+.flab{position:absolute;top:-10px;left:16px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:#3A4152;color:var(--bone)}
+.frow.good .flab{background:var(--yellow);color:#14110A}
+.fnode{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:10px;background:var(--bg-3);border:1px solid var(--line)}
+.fnode b{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:17px;line-height:1.2;color:var(--bone)}
+.fnode span:not(.ci){font-size:14px;line-height:1.45;color:var(--soft)}
+.fnode .ci{width:34px;height:34px;margin-bottom:4px}.fnode .ci svg{width:18px;height:18px}
+.fnode.ext{opacity:.8}.fnode.ext .ci{color:var(--mist)}
+.farr{flex:0 0 46px;position:relative;align-self:center;height:2px;background:#5A6275}
+.farr::after{content:"";position:absolute;right:2px;top:-4px;border:5px solid transparent;border-left:7px solid #5A6275;border-right:0}
+.frow.good .farr{background:var(--yellow)}.frow.good .farr::after{border-left-color:var(--yellow)}
+.farr.x{flex-basis:84px;background:repeating-linear-gradient(90deg,#E5484D 0 6px,transparent 6px 11px)}
+.farr.x::after{border-left-color:#E5484D}
+.farr.x i{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font:600 11px/1 var(--mono);font-style:normal;color:#E5484D;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fapi{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px dashed #3A4152;border-radius:12px;font-size:15px;line-height:1.5;color:var(--soft);margin:0}
+@media (max-width:760px){
+  .frow{flex-direction:column;padding:20px 14px 14px}
+  .farr{flex:0 0 26px;width:2px;height:26px;align-self:center}
+  .farr::after{right:-4px;top:auto;bottom:0;border:5px solid transparent;border-top:7px solid #5A6275;border-bottom:0}
+  .frow.good .farr::after{border-top-color:var(--yellow);border-left-color:transparent}
+  .farr.x{flex-basis:40px;background:repeating-linear-gradient(180deg,#E5484D 0 6px,transparent 6px 11px)}
+  .farr.x::after{border-top-color:#E5484D;border-left-color:transparent}
+  .farr.x i{left:14px;top:50%;transform:translateY(-50%)}
+}
+
+.rread{margin-top:0;white-space:nowrap}
+a.read{text-decoration:none}
+
+.vpp-w{margin:30px 0 0;max-width:1100px}
+.vpp{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.vpp-w figcaption{margin-top:10px;font-size:14px;color:var(--mist)}
+.vpp .vl{stroke-dasharray:8 10;animation:vflow 1.6s linear infinite}
+.vpp .vl.back{animation-direction:reverse}
+@keyframes vflow{to{stroke-dashoffset:-36}}
+.vpp .rotor{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vpp .vl,.vpp .rotor{animation:none}}
+.frow.f5 .farr{flex-basis:28px}
+.frow.f5 .farr.x{flex-basis:74px}
+@media (max-width:1000px){
+  .frow.f5{flex-direction:column;padding:20px 14px 14px}
+  .frow.f5 .farr{flex:0 0 22px;width:2px;height:22px;align-self:center}
+  .frow.f5 .farr::after{right:-4px;top:auto;bottom:0;border:5px solid transparent;border-top:7px solid var(--yellow);border-bottom:0}
+}
+.csnav{transition:opacity .25s}
+.csnav.off{opacity:0;pointer-events:none}
+
+
+/* design-to-code mocks */
+.say{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1100px}
+.say .rlab{width:100%;margin-bottom:2px}
+.bub{margin:0;padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--bg-3);border:1px solid var(--line);font-size:15px;color:var(--bone)}
+.mock{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F4F5F7;color:#14110A;align-self:start}
+.mk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#14110A;color:#ECEEF1;font:600 12px/1 var(--mono);letter-spacing:.04em}
+.mk-sw{display:flex;gap:4px}.mk-sw b{padding:6px 9px;border-radius:6px;border:1px solid #3A4152;font:600 12px/1 var(--mono);color:#B9C0CC}
+.mk-sw b.on{background:var(--yellow);border-color:var(--yellow);color:#14110A}
+.mk-body{padding:16px;display:grid;gap:10px}
+.mk-seat{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:#fff;border:1px solid #E1E4EA;font-size:15px}
+.mk-seat i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#E9ECF1;font:600 13px/1 var(--mono)}
+.mk-seat span{flex:1;font-weight:600}.mk-seat em{font-style:normal;color:#5A6275;font-size:13px}
+.mk-seat.on{border-color:#14110A;box-shadow:0 0 0 1px #14110A}.mk-seat.on i{background:var(--yellow)}
+.mk-row{display:flex;gap:10px;justify-content:flex-end}
+.mk-ghost,.mk-btn{padding:10px 14px;border-radius:9px;font-size:14px;font-weight:600}
+.mk-ghost{border:1px dashed #8790A1;color:#3A4152}.mk-btn{background:#14110A;color:#fff}
+.mk-state{display:flex;gap:6px;align-items:center;padding-top:8px;border-top:1px dashed #C9CED8;font:500 12px/1 var(--mono);color:#5A6275}
+.mk-state b{padding:5px 8px;border-radius:5px;background:#E9ECF1;color:#3A4152;font-weight:500}
+.rec{border-radius:14px;border:1px solid var(--line);background:var(--bg-2);padding:18px;align-self:start}
+.rec-h{display:flex;gap:12px;align-items:center;margin:0 0 14px;font:600 14px/1.3 var(--mono);color:var(--bone)}
+.rec dl{margin:0;display:grid}
+.rec dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed #3A4152}
+.rec dt{font:600 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mist)}
+.rec dd{margin:0;font-size:15px;color:var(--ink)}
+.ladder{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;max-width:1100px}
+.ladder li{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
+.ladder li:nth-child(1){min-height:120px}.ladder li:nth-child(2){min-height:150px}.ladder li:nth-child(3){min-height:180px}.ladder li:nth-child(4){min-height:210px;border-color:var(--yellow)}
+.ladder b{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:18px;color:var(--bone);margin-top:auto}
+.ladder span:not(.ci){font-size:14px;color:var(--soft)}
+.sync{display:flex;align-items:stretch;gap:14px;max-width:1100px;margin-bottom:14px}
+.sync .fnode{flex:1}
+.sync-arr{flex:1.2;display:flex;flex-direction:column;justify-content:center;gap:12px;font:600 12px/1.3 var(--mono);color:var(--yellow);text-align:center}
+.sync-arr span{padding:8px;border-top:2px solid var(--yellow)}
+.sync-arr span+span{color:var(--soft);border-top-color:#5A6275}
+@media (max-width:760px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder li{min-height:0!important}.sync{flex-direction:column}.rec dl div{grid-template-columns:1fr;gap:2px}}
+
+
+/* Gotlandshem card motion: pick a path, listings load, search, alert lands */
+.feature .art .gh-ten,.feature .art .gh-card,.feature .art .gh-alert,.feature .art .gh-ring,.feature .art .gh-cur,.feature .art .gh-type{transform-box:fill-box}
+.gh-cur{animation:ghcur 9s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes ghcur{0%{transform:translate(330px,370px);opacity:0}8%{opacity:1}26%{transform:translate(112px,94px)}30%{transform:translate(112px,94px) scale(.85)}33%{transform:translate(112px,94px)}52%{transform:translate(180px,254px)}86%{transform:translate(180px,254px);opacity:1}94%,100%{transform:translate(180px,254px);opacity:0}}
+.gh-ten{transform-origin:center;animation:ghten 9s infinite}
+@keyframes ghten{0%,28%,36%,100%{transform:none}31%{transform:scale(.96)}}
+.gh-ring{transform-origin:center;opacity:0;animation:ghring 9s infinite}
+@keyframes ghring{0%,29%{opacity:0;transform:scale(.4)}31%{opacity:.7}40%,100%{opacity:0;transform:scale(2.2)}}
+.gh-card{animation:ghcard 9s infinite}.gh-card.c2{animation-name:ghcard2}.gh-card.c3{animation-name:ghcard3}
+@keyframes ghcard{0%,33%{fill:#DCE0E6}38%,92%{fill:#C9CED7}100%{fill:#DCE0E6}}
+@keyframes ghcard2{0%,36%{fill:#DCE0E6}41%,92%{fill:#C9CED7}100%{fill:#DCE0E6}}
+@keyframes ghcard3{0%,39%{fill:#DCE0E6}44%,92%{fill:#C9CED7}100%{fill:#DCE0E6}}
+.gh-type{transform-origin:right center;animation:ghtype 9s steps(12) infinite}
+@keyframes ghtype{0%,52%{transform:scaleX(1)}64%,100%{transform:scaleX(0)}}
+.gh-caret{animation:ghcaret 9s infinite}
+@keyframes ghcaret{0%,50%{transform:none;opacity:0}52%{opacity:1;transform:none}64%{transform:translateX(104px);opacity:1}70%,100%{transform:translateX(104px);opacity:0}}
+.gh-alert{animation:ghalert 9s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes ghalert{0%,66%{transform:translateY(18px);opacity:0}74%,92%{transform:none;opacity:1}100%{transform:translateY(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gh-cur,.gh-ring,.gh-caret{display:none}.gh-ten,.gh-card,.gh-type,.gh-alert{animation:none}.gh-type{transform:scaleX(0)}}
+
+/* case study template parts */
+@media (min-width:901px){.pair.pboard{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.hfigs{margin-top:28px}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:12px 14px;border:1px dashed #3A4152;border-radius:9px;font-size:14.5px;line-height:1.5;color:var(--soft);max-width:44em}
+.privacy svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:var(--yellow);stroke-width:1.7;stroke-linecap:round}
+.chal{list-style:none;counter-reset:c;margin-top:26px;padding:0;max-width:54em}
+.chal li{counter-increment:c;position:relative;padding:16px 0 16px 56px;border-top:1px dashed #3A4152;font-size:17px;line-height:1.55;color:var(--ink)}
+.chal li:last-child{border-bottom:1px dashed #3A4152}
+.chal li::before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:17px;font:600 14px/1.4 var(--mono);color:var(--yellow)}
+.chal.team b{color:var(--bone)}
+.prin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.prin div{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px 18px}
+.prin span{font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.prin b{display:block;margin-top:12px;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:19px;line-height:1.2;color:var(--bone)}
+.prin p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--soft)}
+.dec{margin-top:clamp(40px,5vw,64px)}
+.dec:first-of-type{margin-top:26px}
+.dn{font:600 13px/1 var(--mono);color:var(--yellow);letter-spacing:.06em}
+.dec h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(22px,2.2vw,28px);line-height:1.15;color:var(--bone);margin:10px 0 18px;max-width:28em}
+.why{margin-top:16px;display:flex;gap:12px;align-items:baseline;font-size:16.5px;line-height:1.55;color:var(--ink);max-width:50em}
+.why span{flex:none;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:#14110A;padding:5px 7px;border-radius:4px}
+.shot.crop img{max-height:720px;object-fit:cover;object-position:top}
+.lq{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,34px);line-height:1.2;color:var(--bone);max-width:24em;margin:18px 0 0}
+.learn{margin-top:22px;padding-left:20px;max-width:48em}
+.learn li{font-size:16.5px;line-height:1.55;color:var(--ink);margin-top:8px}
+.nextcs{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin-top:44px;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);text-decoration:none;max-width:44em;transition:border-color .2s}
+.nextcs:hover{border-color:var(--yellow)}
+.nextcs span{font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+.nextcs b{grid-column:1;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(19px,2vw,24px);line-height:1.2;color:var(--bone)}
+.nextcs i{grid-column:2;grid-row:1/3;font-style:normal;font-size:26px;color:var(--yellow)}
+@media (max-width:900px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.prin{grid-template-columns:1fr}.chal li{padding-left:44px}.why{flex-direction:column;gap:8px}}
+
+
+/* case study: sticky section rail */
+.csnav{display:none}
+@media (min-width:1180px){
+  .wf .wrap{max-width:1640px;margin:0;padding-left:calc(var(--gut) + 230px);padding-right:var(--gut)}
+  .wf .wf-head,.wf .wf-sec{border-bottom:0}
+  .wf-sec>.wrap,.wf-head>.wrap{position:relative}
+  .wf-sec>.wrap::after,.wf-head>.wrap::after{content:"";position:absolute;left:calc(var(--gut) + 230px);right:var(--gut);bottom:calc(-1 * clamp(44px,5vw,72px));border-bottom:1px solid var(--rule)}
+  .wf-head>.wrap::after{bottom:calc(-1 * clamp(32px,4vw,48px))}
+  .csnav{background:var(--bg);padding:6px 0}
+  .csnav{display:block;position:fixed;top:120px;left:var(--gut);width:190px;z-index:20}
+  .csnav p{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-bottom:14px}
+  .csnav ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .csnav a{display:flex;gap:10px;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;font-size:14.5px;line-height:1.3;color:var(--mist);text-decoration:none;transition:color .2s,border-color .2s}
+  .csnav a span{font:600 12px/1.3 var(--mono);color:#5A6275}
+  .csnav a:hover{color:var(--bone)}
+  .csnav a[aria-current="true"]{color:var(--bone);border-left-color:var(--yellow)}
+  .csnav a[aria-current="true"] span{color:var(--yellow)}
+}
+
 /* page transition between home and case studies */
-main,#cs,#cq{transition:opacity .28s ease,transform .28s ease}
-body.pt-out main,body.pt-out #cs,body.pt-out #cq{opacity:0;transform:translateY(10px)}
+main,#cs,#cq,#ch,#cc{transition:opacity .28s ease,transform .28s ease}
+body.pt-out main,body.pt-out #cs,body.pt-out #cq,body.pt-out #ch,body.pt-out #cc{opacity:0;transform:translateY(10px)}
 body::after{content:"";position:fixed;left:0;top:0;height:3px;width:0;background:var(--yellow);z-index:999;opacity:0;pointer-events:none}
 body.pt-out::after{opacity:1;animation:ptbar .5s ease-out forwards}
 @keyframes ptbar{from{width:0}to{width:78%}}
-@media (prefers-reduced-motion:reduce){main,#cs,#cq{transition:none}body.pt-out::after{display:none}}
+@media (prefers-reduced-motion:reduce){main,#cs,#cq,#ch,#cc{transition:none}body.pt-out::after{display:none}}
 
 /* case study */
 #cs{display:none}
@@ -251,6 +422,12 @@ body.case #cs{display:block}
 #cq{display:none}
 body.case-q #home{display:none}
 body.case-q #cq{display:block}
+#ch{display:none}
+body.case-h #home{display:none}
+body.case-h #ch{display:block}
+#cc{display:none}
+body.case-c #home{display:none}
+body.case-c #cc{display:block}
 .lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border:1.5px dashed #3A4152;border-radius:9px}
 .lens div{padding:14px 16px;border-left:1.5px dashed #3A4152}.lens div:first-child{border-left:0}
 .lens dt{font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
@@ -519,39 +696,39 @@ body.case-q #cq{display:block}
             <rect x="28" y="23" width="70" height="12" rx="3" fill="#ECEEF1"/>
             <g fill="#5A6172"><rect x="276" y="25" width="30" height="8" rx="2"/><rect x="314" y="25" width="30" height="8" rx="2"/><rect x="352" y="25" width="38" height="8" rx="2"/></g>
             <g font-family="Instrument Sans,sans-serif" font-weight="600" font-size="14">
-              <rect x="28" y="64" width="176" height="56" rx="10" fill="#F4C21F"/><text x="44" y="98" fill="#14110A">Tenants</text>
+              <g class="gh-ten"><rect x="28" y="64" width="176" height="56" rx="10" fill="#F4C21F"/><text x="44" y="98" fill="#14110A">Tenants</text></g>
               <rect x="216" y="64" width="176" height="56" rx="10" fill="#0F131C"/><text x="232" y="98" fill="#ECEEF1">Housing seekers</text>
             </g>
-            <g><rect x="28" y="136" width="114" height="62" rx="8" fill="#C9CED7"/><rect x="153" y="136" width="114" height="62" rx="8" fill="#C9CED7"/><rect x="278" y="136" width="114" height="62" rx="8" fill="#C9CED7"/></g>
+            <g><rect class="gh-card" x="28" y="136" width="114" height="62" rx="8" fill="#C9CED7"/><rect class="gh-card c2" x="153" y="136" width="114" height="62" rx="8" fill="#C9CED7"/><rect class="gh-card c3" x="278" y="136" width="114" height="62" rx="8" fill="#C9CED7"/></g>
             <g fill="#8790A1"><rect x="28" y="206" width="90" height="7" rx="3"/><rect x="153" y="206" width="80" height="7" rx="3"/><rect x="278" y="206" width="96" height="7" rx="3"/></g>
             <rect x="28" y="232" width="364" height="44" rx="22" fill="#FFFFFF" stroke="#C9CED7"/>
             <circle cx="52" cy="254" r="7" fill="none" stroke="#5A6172" stroke-width="2"/><path d="M57 259l5 5" stroke="#5A6172" stroke-width="2"/>
-            <text x="70" y="259" font-family="Instrument Sans,sans-serif" font-size="13" fill="#5A6172">Available to rent</text>
-            <rect x="28" y="292" width="364" height="102" rx="10" fill="#0F131C"/>
+            <text x="70" y="259" font-family="Instrument Sans,sans-serif" font-size="13" fill="#5A6172">Available to rent</text><rect class="gh-type" x="68" y="244" width="120" height="20" fill="#FFFFFF"/><rect class="gh-caret" x="70" y="246" width="1.6" height="16" fill="#14110A"/>
+            <g class="gh-alert"><rect x="28" y="292" width="364" height="102" rx="10" fill="#0F131C"/>
             <rect x="28" y="292" width="150" height="102" rx="10" fill="#F4C21F"/><rect x="168" y="292" width="10" height="102" fill="#F4C21F"/>
             <path d="M58 362l26-28 22 22 14-12 30 18z" fill="#14110A" opacity=".85"/><circle cx="134" cy="322" r="9" fill="#14110A" opacity=".85"/>
-            <g font-family="Instrument Sans,sans-serif"><text x="194" y="332" font-size="15" font-weight="700" fill="#ECEEF1">16 new apartments</text><text x="194" y="352" font-size="13" fill="#B9C0CC">available for rent</text><text x="194" y="370" font-size="13" fill="#B9C0CC">in the fall</text></g>
+            <g font-family="Instrument Sans,sans-serif"><text x="194" y="332" font-size="15" font-weight="700" fill="#ECEEF1">16 new apartments</text><text x="194" y="352" font-size="13" fill="#B9C0CC">available for rent</text><text x="194" y="370" font-size="13" fill="#B9C0CC">in the fall</text></g></g>
+            <circle class="gh-ring" cx="112" cy="94" r="14" fill="none" stroke="#14110A" stroke-width="2"/>
+            <g class="gh-cur"><path d="M0 0 L0 19 L5 14 L9 22 L12.5 20.5 L8.5 12.8 L15 12.8 Z" fill="#14110A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>
           </svg>
         </div>
         <div class="txt">
           <span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Housing · Sweden · UX workshops and redesign</span>
-          <h3 id="gh-h">Gotlandshem: helping tenants and home seekers find their way in</h3>
-          <p>Few visitors reached the pages made for them. I planned and led three workshops with customer service, content and IT, then reshaped the homepage around what people come to do.</p>
-          <ul class="wk">
-            <li><b>Process review</b><span>Pain points from customer service <i>· empathy map, task analysis</i></span></li>
-            <li><b>Feasibility</b><span>What the housing system’s data allows <i>· integration constraints</i></span></li>
-            <li><b>Design workshop</b><span>Concept sketches tested with the client <i>· report for wireframes</i></span></li>
-          </ul>
-          <p style="margin-top:22px">The redesign swaps the news slider for clear Tenants and Housing seekers buttons, brings three news stories and the rental search forward, and adds an image-led alert for news that can’t be missed.</p>
-          <span class="soon fsoon">Case study soon</span>
+          <h3 id="gh-h">Gotlandshem: bringing listings home</h3>
+          <p>Every listing click sent people off to a separate property system. I led three workshops and designed detail pages that keep tenants and home seekers on the site.</p>
+          <div class="facts">
+            <div><b>3</b>workshops with service, content and IT</div>
+            <div><b>4</b>object types, one pattern</div>
+            <div><b>1</b>redirect removed</div>
+          </div>
+          <a class="read" href="#housing">Read the case study <svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
         </div>
       </article>
 
       <ul class="rows" aria-label="More projects">
-        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Energy</span><h3>Qurrent: one clear view of a renewable grid’s moving parts</h3></div><a class="soon go" href="#qurrent">Read case study →</a></li>
+        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6l-1.5 8 8.5-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Energy</span><h3>Nordic energy platform: making grid revenue readable</h3></div><a class="read rread" href="#energy-platform">Read the case study <svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a></li>
+        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>AI practice · retail and hospitality</span><h3>A design-to-code workflow that lets a POS team test ideas before code</h3></div><a class="read rread" href="#design-to-code">Read the case study <svg width="16" height="16" aria-hidden="true"><use href="#arrow-ne"/></svg></a></li>
         <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 12.5h2.5l1.2-2.4 1.8 4.4 1.3-2h2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Healthcare</span><h3>AIM Dermalyser: a melanoma-detection app built for clinical studies</h3></div><span class="soon">Case study soon</span></li>
-        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>AI practice · retail and hospitality</span><h3>A design-to-code workflow that lets a POS team test ideas before code</h3></div><span class="soon">Case study soon</span></li>
-        <li><div><span class="tag"><svg class="di" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M7 14.5h4" stroke="currentColor" stroke-width="1.7"/></svg>FinTech · USA</span><h3>Intuit QuickBooks: training and certification that feels like one product</h3></div><span class="soon">Case study soon</span></li>
       </ul>
     </div>
   </section>
@@ -623,7 +800,7 @@ body.case-q #cq{display:block}
     <p class="num">01 · Discover</p>
     <h2>Discovery lived in too many places</h2>
     <p class="txt">I interviewed consultants, the architect, the BD and innovation lead and a front-end developer, and pulled quotes from client calls. Clustered, the notes kept landing on the same thing: evidence never met in one view, and <mark>“how sure are we?” was a feeling, not a measure</mark> anyone could point to.</p>
-    <figure class="shot wide"><img src="assets/ei/affinity.jpg" alt="FigJam affinity map: interview notes colour-coded by role and clustered into five themes, Evidence lives everywhere, Confidence is a gut feeling, The code tells another story, Unknowns surface late, and Clients can't see our thinking, with dot votes on the strongest notes" loading="lazy"><figcaption>Affinity map in FigJam. Colour shows who said it, purple dots are team votes. Rebuilt from my interview notes for this case study.</figcaption></figure>
+    <figure class="shot wide"><img width="1900" height="720" src="assets/ei/affinity.jpg" alt="FigJam affinity map: interview notes colour-coded by role and clustered into five themes, Evidence lives everywhere, Confidence is a gut feeling, The code tells another story, Unknowns surface late, and Clients can't see our thinking, with dot votes on the strongest notes" loading="lazy"><figcaption>Affinity map in FigJam. Colour shows who said it, purple dots are team votes. Rebuilt from my interview notes for this case study.</figcaption></figure>
     <div class="figs">
       <div><b>5</b><span>themes from the interviews</span></div>
       <div><b>22</b><span>notes from five roles</span></div>
@@ -637,24 +814,24 @@ body.case-q #cq{display:block}
     <p class="txt">I mapped the consultant's path as one spine: evidence, analysis, radar, blind spots, grill, readiness. Every frame has one job.</p>
 
     <div class="pair">
-      <figure class="shot"><img src="assets/ei/ev.jpg" alt="Evidence intake screen: dropped files, connectable sources and confidence per dimension" loading="lazy"></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/ev.jpg" alt="Evidence intake screen: dropped files, connectable sources and confidence per dimension" loading="lazy"></figure>
       <aside class="note"><b>01 Evidence intake</b>Recordings, BRDs, decks and exports go in first. Coverage shows confidence per dimension, so the team sees straight away that <mark>no repo means Existing System is capped.</mark></aside>
     </div>
     <div class="pair">
-      <figure class="shot"><img src="assets/ei/radar.jpg" alt="Radar Home: overall confidence 76 percent, a radar of six blind spots and a ranked list of unknowns" loading="lazy"></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/radar.jpg" alt="Radar Home: overall confidence 76 percent, a radar of six blind spots and a ranked list of unknowns" loading="lazy"></figure>
       <aside class="note"><b>04 Radar Home</b>The hub leads with the unknown, not the known. Blips are sized by risk, the list ranks what to resolve next, and a gate rule says plainly why we can't scope yet: <mark>Existing System is 63%, the gate is 70%.</mark></aside>
     </div>
     <div class="pair">
-      <figure class="shot"><img src="assets/ei/blind.jpg" alt="Blind-spot detail drawer for Auth and role mapping, with receipts rated weak, indirect and exact, and an AI-drafted question" loading="lazy"></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/blind.jpg" alt="Blind-spot detail drawer for Auth and role mapping, with receipts rated weak, indirect and exact, and an AI-drafted question" loading="lazy"></figure>
       <aside class="note"><b>05 Blind-spot detail</b>Why it's risky, the receipts behind it, and the question to ask. Receipts are rated <mark>weak, indirect or exact</mark>, so a consultant knows how much to trust each one before talking to the client.</aside>
     </div>
     <div class="pair">
-      <figure class="shot"><img src="assets/ei/grill.jpg" alt="Grill screen: a decision tree on the left, one question with a recommended answer, accept, edit or discuss" loading="lazy"></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/grill.jpg" alt="Grill screen: a decision tree on the left, one question with a recommended answer, accept, edit or discuss" loading="lazy"></figure>
       <aside class="note"><b>06 Grill</b>One question at a time, always with a recommended answer and its sources. Accept, edit or discuss. Each answer advances the decision tree and writes the term into the glossary.</aside>
     </div>
     <div class="duo">
-      <figure class="shot"><img src="assets/ei/ready-no.jpg" alt="Readiness, not ready: four gauges with Existing System below threshold and one blocker" loading="lazy"><figcaption>07 Not ready: one blocker, and the fastest path to green.</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/ready-yes.jpg" alt="Readiness, ready to scope: all gauges above threshold" loading="lazy"><figcaption>07′ Ready: the gate is green, scoping can start.</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/ready-no.jpg" alt="Readiness, not ready: four gauges with Existing System below threshold and one blocker" loading="lazy"><figcaption>07 Not ready: one blocker, and the fastest path to green.</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/ready-yes.jpg" alt="Readiness, ready to scope: all gauges above threshold" loading="lazy"><figcaption>07′ Ready: the gate is green, scoping can start.</figcaption></figure>
     </div>
   </div></section>
 
@@ -665,9 +842,9 @@ body.case-q #cq{display:block}
 
     <h3 class="h3">First, should people see the graph at all?</h3>
     <div class="trio">
-      <figure class="shot pick"><img src="assets/ei/opt-a.jpg" alt="Option A, Situation console: agent roster, a streaming findings console and a live tally" loading="lazy"><figcaption><span class="chip">Chosen</span>03A Situation console. Reasoning line by line, easy to follow in a live workshop.</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/opt-b.jpg" alt="Option B, Discovery Floor: the graph as a room of sources with agents moving between them" loading="lazy"><figcaption>03B Discovery floor. The graph itself. Great to watch, hard to act on.</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/opt-c.jpg" alt="Option C, Living AI workspace: a central brain with evidence, blind spots and questions orbiting it" loading="lazy"><figcaption>03C Living workspace. A strong demo moment, weak for daily work.</figcaption></figure>
+      <figure class="shot pick"><img width="1400" height="1035" src="assets/ei/opt-a.jpg" alt="Option A, Situation console: agent roster, a streaming findings console and a live tally" loading="lazy"><figcaption><span class="chip">Chosen</span>03A Situation console. Reasoning line by line, easy to follow in a live workshop.</figcaption></figure>
+      <figure class="shot"><img width="1400" height="830" src="assets/ei/opt-b.jpg" alt="Option B, Discovery Floor: the graph as a room of sources with agents moving between them" loading="lazy"><figcaption>03B Discovery floor. The graph itself. Great to watch, hard to act on.</figcaption></figure>
+      <figure class="shot"><img width="1400" height="830" src="assets/ei/opt-c.jpg" alt="Option C, Living AI workspace: a central brain with evidence, blind spots and questions orbiting it" loading="lazy"><figcaption>03C Living workspace. A strong demo moment, weak for daily work.</figcaption></figure>
     </div>
 
     <ol class="calls">
@@ -680,14 +857,14 @@ body.case-q #cq{display:block}
 
     <h3 class="h3">Code as a source: the connect flow</h3>
     <div class="strip">
-      <figure class="shot"><img src="assets/ei/code-a.jpg" alt="2a Authorise GitHub" loading="lazy"><figcaption>2a Authorise</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/code-b.jpg" alt="2b Pick repository and branch" loading="lazy"><figcaption>2b Pick repo</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/code-c.jpg" alt="2c Permissions and scope: read-only, excluded paths, read depth" loading="lazy"><figcaption>2c Set the boundaries</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/code-d.jpg" alt="2d Indexing the repository" loading="lazy"><figcaption>2d Indexing</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/code-e.jpg" alt="2e Connected, code now sits next to the documents" loading="lazy"><figcaption>2e Back on Evidence</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/code-a.jpg" alt="2a Authorise GitHub" loading="lazy"><figcaption>2a Authorise</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/code-b.jpg" alt="2b Pick repository and branch" loading="lazy"><figcaption>2b Pick repo</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/code-c.jpg" alt="2c Permissions and scope: read-only, excluded paths, read depth" loading="lazy"><figcaption>2c Set the boundaries</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/code-d.jpg" alt="2d Indexing the repository" loading="lazy"><figcaption>2d Indexing</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/code-e.jpg" alt="2e Connected, code now sits next to the documents" loading="lazy"><figcaption>2e Back on Evidence</figcaption></figure>
     </div>
     <div class="pair">
-      <figure class="shot"><img src="assets/ei/grill-code.jpg" alt="Grill state: answered from the codebase, not asked, with the matching line in oauth.config.ts" loading="lazy"></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/grill-code.jpg" alt="Grill state: answered from the codebase, not asked, with the matching line in oauth.config.ts" loading="lazy"></figure>
       <aside class="note"><b>06• Answered from code</b>The signature moment. The repository agent resolves a decision straight from <code>oauth.config.ts</code>, so <mark>no consultant input is needed.</mark> In the full flow, three of nine decisions were answered this way.</aside>
     </div>
   </div></section>
@@ -700,8 +877,8 @@ body.case-q #cq{display:block}
     <div class="round">
       <p class="rlab">Round 1 · V3</p>
       <div class="duo">
-        <figure class="shot"><img src="assets/ei/v3-hero.jpg" alt="V3 C3: Here's what we understood, a calm summary of the client's operation" loading="lazy"><figcaption>C3 Lead with understanding.</figcaption></figure>
-        <figure class="shot"><img src="assets/ei/v3-confirm.jpg" alt="V3 C4: Does this look right? one item at a time" loading="lazy"><figcaption>C4 Confirm one thing at a time.</figcaption></figure>
+        <figure class="shot"><img width="768" height="947" src="assets/ei/v3-hero.jpg" alt="V3 C3: Here's what we understood, a calm summary of the client's operation" loading="lazy"><figcaption>C3 Lead with understanding.</figcaption></figure>
+        <figure class="shot"><img width="568" height="687" src="assets/ei/v3-confirm.jpg" alt="V3 C4: Does this look right? one item at a time" loading="lazy"><figcaption>C4 Confirm one thing at a time.</figcaption></figure>
       </div>
       <p class="fb"><b>Feedback</b>Calm, but clients couldn't see the whole picture before answering.</p>
     </div>
@@ -709,18 +886,18 @@ body.case-q #cq{display:block}
     <div class="round">
       <p class="rlab">Round 2 · V4</p>
       <div class="duo">
-        <figure class="shot"><img src="assets/ei/v4-home.jpg" alt="V4 C1: the understanding workspace, areas as pillars where height is stakes and fill is understanding" loading="lazy"><figcaption>C1 Height is stakes, fill is understanding.</figcaption></figure>
-        <figure class="shot"><img src="assets/ei/v4-ask.jpg" alt="V4 C3: Confirm this, an understanding the AI resolved itself, sent to the client for a yes or no" loading="lazy"><figcaption>C3 “Confirm only appears when the AI resolved something itself. This is where trust is earned.”</figcaption></figure>
+        <figure class="shot"><img width="1400" height="1035" src="assets/ei/v4-home.jpg" alt="V4 C1: the understanding workspace, areas as pillars where height is stakes and fill is understanding" loading="lazy"><figcaption>C1 Height is stakes, fill is understanding.</figcaption></figure>
+        <figure class="shot"><img width="1400" height="821" src="assets/ei/v4-ask.jpg" alt="V4 C3: Confirm this, an understanding the AI resolved itself, sent to the client for a yes or no" loading="lazy"><figcaption>C3 “Confirm only appears when the AI resolved something itself. This is where trust is earned.”</figcaption></figure>
       </div>
       <p class="fb"><b>Feedback</b>Answering in a portal felt like homework, and the build window was two weeks.</p>
     </div>
 
     <div class="round">
       <p class="rlab">Round 3 · V5, shipped</p>
-      <figure class="shot wide"><img src="assets/ei/v5-home.jpg" alt="V5 portal home: 12 areas understood, 24 requirements, 5 still blocking, and cards for gaps, risks and assumptions" loading="lazy"><figcaption>V5-1 Read-only. Only the open work is clickable, with one follow-up path: a Teams call with the consultant.</figcaption></figure>
+      <figure class="shot wide"><img width="1400" height="789" src="assets/ei/v5-home.jpg" alt="V5 portal home: 12 areas understood, 24 requirements, 5 still blocking, and cards for gaps, risks and assumptions" loading="lazy"><figcaption>V5-1 Read-only. Only the open work is clickable, with one follow-up path: a Teams call with the consultant.</figcaption></figure>
       <div class="duo">
-        <figure class="shot"><img src="assets/ei/v5-detail.jpg" alt="V5 item detail: why it matters, what we based this on, severity and sources including your codebase" loading="lazy"><figcaption>V5-3 Evidence receipts are the proof. No inputs anywhere.</figcaption></figure>
-        <figure class="shot"><img src="assets/ei/v5-revisit.jpg" alt="V5 revisit: what's changed since your last visit, resolved, clearer and new" loading="lazy"><figcaption>V5-6 The alive layer: what moved since the last visit, without colour.</figcaption></figure>
+        <figure class="shot"><img width="1400" height="737" src="assets/ei/v5-detail.jpg" alt="V5 item detail: why it matters, what we based this on, severity and sources including your codebase" loading="lazy"><figcaption>V5-3 Evidence receipts are the proof. No inputs anywhere.</figcaption></figure>
+        <figure class="shot"><img width="1400" height="668" src="assets/ei/v5-revisit.jpg" alt="V5 revisit: what's changed since your last visit, resolved, clearer and new" loading="lazy"><figcaption>V5-6 The alive layer: what moved since the last visit, without colour.</figcaption></figure>
       </div>
     </div>
     <ul class="rules">
@@ -735,8 +912,8 @@ body.case-q #cq{display:block}
     <p class="num">05 · The details</p>
     <h2>Empty states, designed too</h2>
     <div class="duo">
-      <figure class="shot"><img src="assets/ei/empty-ev.jpg" alt="Evidence screen before anything is ingested" loading="lazy"><figcaption>01• Evidence before anything is ingested.</figcaption></figure>
-      <figure class="shot"><img src="assets/ei/empty-radar.jpg" alt="Radar before analysis has run" loading="lazy"><figcaption>04• Radar before analysis has run.</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/empty-ev.jpg" alt="Evidence screen before anything is ingested" loading="lazy"><figcaption>01• Evidence before anything is ingested.</figcaption></figure>
+      <figure class="shot"><img width="1400" height="1035" src="assets/ei/empty-radar.jpg" alt="Radar before analysis has run" loading="lazy"><figcaption>04• Radar before analysis has run.</figcaption></figure>
     </div>
   </div></section>
 
@@ -755,142 +932,562 @@ body.case-q #cq{display:block}
       <div><b>2 weeks</b><span>concept to live demo, team of four</span></div>
     </div>
     <p class="fb"><b>Next time</b>I'd put the client view in front of real client stakeholders earlier, before the format was locked.</p>
-    <p style="margin-top:48px"><a class="btn ink" href="#work">Back to all work</a></p>
+    <a class="nextcs" href="#energy-platform"><span>Next case study</span><b>Nordic energy platform: making grid revenue readable</b><i aria-hidden="true">→</i></a>
   </div></section>
 
 </article>
 
-<!-- ============ CASE STUDY: QURRENT ============ -->
+<!-- ============ CASE STUDY: NORDIC VPP (anonymised) ============ -->
 <article id="cq" class="wf" aria-labelledby="cq-h">
   <header class="wf-head"><div class="wrap">
     <a class="back" href="#work"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
-    <p class="crumb">Qurrent <span>/</span> Customer platform <span>/</span> Site and portfolio views</p>
+    <p class="crumb">Energy <span>·</span> B2B platform <span>·</span> Data visualisation</p>
     <h1 class="display" id="cq-h">Making grid revenue readable</h1>
-    <p class="lead">Qurrent turns batteries, solar and wind into a virtual power plant and pays owners for helping balance the grid. I redesigned the customer portal so an owner can see what their asset did, what it earned and why.</p>
+    <p class="lead">A Nordic platform turns batteries, solar and wind into one virtual power plant, and pays owners for helping balance the grid. Owners saw totals, but not what their asset did, what it earned, or whether that number was final. I redesigned the customer portal around those three questions.</p>
     <dl class="meta">
       <div><dt>Role</dt><dd>Product designer, UX and UI</dd></div>
-      <div><dt>Worked with</dt><dd>Product owner, business stakeholders, engineering</dd></div>
-      <div><dt>When</dt><dd>2025 to 2026, through Ascentic</dd></div>
-      <div><dt>Scope</dt><dd>Site page, financials, scheduling, all sites, onboarding</dd></div>
+      <div><dt>Team</dt><dd>Product owner, business stakeholders, engineering</dd></div>
+      <div><dt>When</dt><dd>2025 to 2026</dd></div>
+      <div><dt>Platform</dt><dd>Web portal for asset owners</dd></div>
     </dl>
-    <ul class="tags" aria-label="Methods">
-      <li>Stakeholder reviews</li><li>Data visualisation</li><li>Information architecture</li><li>Layout options</li><li>Empty states</li><li>Design system</li>
-    </ul>
-    <dl class="lens" aria-label="Business lens">
-      <div><dt>Goal</dt><dd>Owners trust the payout and keep connecting assets</dd></div>
-      <div><dt>Signal</dt><dd>Every review came back to frequency, charge and revenue per service</dd></div>
-      <div><dt>Trade-off</dt><dd>Grid-level detail vs a page an owner reads in a minute</dd></div>
-      <div><dt>My call</dt><dd>One site page that adapts to the asset, and money marked final or not</dd></div>
-    </dl>
+    <div class="figs hfigs">
+      <div><b>4</b><span>views per site: overview, financial, scheduling, site data</span></div>
+      <div><b>3</b><span>asset types on one adaptive page</span></div>
+      <div><b>6</b><span>layouts explored for the all-sites view</span></div>
+    </div>
+    <figure class="vpp-w"><svg class="vpp" viewBox="0 0 1000 360" role="img" aria-label="Illustration: solar panels, a battery and a wind turbine connect to one virtual power plant, which sells flexibility to the grid and pays revenue back to owners through the portal">
+  <defs>
+    <linearGradient id="vg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#161B27"/><stop offset="1" stop-color="#0F131C"/></linearGradient>
+  </defs>
+  <rect width="1000" height="360" rx="14" fill="url(#vg)"/>
+  <g stroke="#222837" stroke-width="1">
+    <path d="M0 60H1000M0 120H1000M0 180H1000M0 240H1000M0 300H1000M100 0V360M200 0V360M300 0V360M400 0V360M500 0V360M600 0V360M700 0V360M800 0V360M900 0V360" opacity=".5"/>
+  </g>
+  <!-- links -->
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path class="vl" d="M210 70 C330 70 360 180 440 180" stroke="#F4C21F"/>
+    <path class="vl" d="M210 180 H440" stroke="#F4C21F"/>
+    <path class="vl" d="M210 290 C330 290 360 180 440 180" stroke="#F4C21F"/>
+    <path class="vl" d="M560 160 H760" stroke="#F4C21F"/>
+    <path class="vl back" d="M760 200 H560" stroke="#8790A1"/>
+    <path d="M500 240 V268" stroke="#8790A1" stroke-dasharray="4 5"/>
+  </g>
+  <!-- solar -->
+  <g transform="translate(70 34)">
+    <path d="M14 0h112l-14 58H0z" fill="#1C2A44" stroke="#ECEEF1" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M42 0l-10 58M70 0l-8 58M98 0l-6 58M4 19h117M2 38h120" stroke="#5B7BB3" stroke-width="1.5"/>
+    <path d="M60 58v16M44 74h32" stroke="#ECEEF1" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="140" cy="-6" r="10" fill="#F4C21F"/>
+  </g>
+  <!-- battery -->
+  <g transform="translate(78 150)">
+    <rect x="0" y="0" width="104" height="60" rx="8" fill="#161B27" stroke="#ECEEF1" stroke-width="2"/>
+    <rect x="104" y="20" width="8" height="20" rx="2" fill="#ECEEF1"/>
+    <rect x="10" y="10" width="20" height="40" rx="3" fill="#3FB37F"/><rect x="34" y="10" width="20" height="40" rx="3" fill="#3FB37F"/><rect x="58" y="10" width="20" height="40" rx="3" fill="#3FB37F" opacity=".55"/><rect x="82" y="10" width="12" height="40" rx="3" fill="#3A4152"/>
+  </g>
+  <!-- wind -->
+  <g transform="translate(130 290)">
+    <path d="M-4 62 L-2 0 h4 L4 62z" fill="#ECEEF1"/>
+    <g class="rotor"><path d="M0 0 C6 -12 4 -40 0 -54 C-4 -40 -6 -12 0 0z" fill="#ECEEF1"/><path d="M0 0 C6 -12 4 -40 0 -54 C-4 -40 -6 -12 0 0z" fill="#ECEEF1" transform="rotate(120)"/><path d="M0 0 C6 -12 4 -40 0 -54 C-4 -40 -6 -12 0 0z" fill="#ECEEF1" transform="rotate(240)"/><circle r="5" fill="#F4C21F"/></g>
+  </g>
+  <!-- hub -->
+  <circle cx="500" cy="180" r="74" fill="none" stroke="#F4C21F" stroke-opacity=".25" stroke-width="10"/>
+  <circle cx="500" cy="180" r="60" fill="#F4C21F"/>
+  <text x="500" y="176" text-anchor="middle" font-family="TeX Gyre Adventor,Instrument Sans,sans-serif" font-weight="700" font-size="26" fill="#14110A">VPP</text>
+  <text x="500" y="198" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#14110A" letter-spacing="1">ONE PLANT</text>
+  <!-- grid pylon -->
+  <g transform="translate(800 70)" stroke="#ECEEF1" stroke-width="2.2" fill="none" stroke-linejoin="round">
+    <path d="M40 0 L10 220 M40 0 L70 220 M0 40 H80 M8 80 H72 M25 110 L55 150 M55 110 L25 150 M18 170 L62 210 M62 170 L18 210"/>
+    <path d="M-20 40 Q-60 70 -100 52 M100 40 Q130 60 170 48" stroke="#5A6275"/>
+  </g>
+  <!-- portal card -->
+  <g transform="translate(400 270)">
+    <rect width="200" height="70" rx="10" fill="#161B27" stroke="#3A4152"/>
+    <circle cx="26" cy="35" r="7" fill="#3FB37F"/>
+    <rect x="44" y="20" width="58" height="8" rx="4" fill="#ECEEF1"/><rect x="44" y="34" width="40" height="7" rx="3.5" fill="#5A6275"/>
+    <rect x="120" y="44" width="10" height="14" rx="2" fill="#F4C21F"/><rect x="134" y="34" width="10" height="24" rx="2" fill="#F4C21F"/><rect x="148" y="26" width="10" height="32" rx="2" fill="#F4C21F"/><rect x="162" y="38" width="10" height="20" rx="2" fill="none" stroke="#F4C21F" stroke-dasharray="3 2"/>
+  </g>
+  <!-- labels -->
+  <g font-family="IBM Plex Mono,monospace" font-size="12.5" letter-spacing=".8" fill="#8790A1">
+    <text x="232" y="30">SOLAR</text><text x="232" y="168">BATTERY</text><text x="232" y="330">WIND</text>
+    <text x="660" y="148" text-anchor="middle" fill="#F4C21F">FLEXIBILITY SOLD</text>
+    <text x="660" y="222" text-anchor="middle">€ REVENUE BACK</text>
+    <text x="840" y="320" text-anchor="middle">GRID · BALANCING MARKETS</text>
+    <text x="500" y="356" text-anchor="middle" fill="#ECEEF1">OWNER PORTAL · THE ONLY WINDOW IN</text>
+  </g>
+</svg><figcaption>How the platform works, in one picture. Everything between the assets and the payout happens out of the owner’s sight.</figcaption></figure>
   </div></header>
 
   <section class="wf-sec"><div class="wrap">
-    <p class="num">01 · The business</p>
-    <h2>Owners get paid for work they never see</h2>
-    <p class="txt">An asset is connected, validated, bid into balancing markets like FCR and mFFR, optimised, then paid for participating. All of it happens out of sight. <mark>If the portal can't explain a payout, the owner calls support, or stops connecting.</mark></p>
-    <div class="pair">
-      <figure class="shot"><img src="assets/q/portfolio23.jpg" alt="Earlier portfolio overview: total revenue, capacity contributed, average price and capacity contribution, above a table of energy sites and a map" loading="lazy"><figcaption>Where we started. Totals and a table, but no story behind the money.</figcaption></figure>
-      <aside class="note"><b>My read</b>An owner needs three answers: is my asset working right now, what did it earn, and is that number final. The old overview gave totals, but none of those three on one screen.</aside>
+    <p class="num">01 · The challenge</p>
+    <h2>What was actually broken</h2>
+    <p class="txt">Owners get paid for work they never see. The portal was the only window into that chain, and it showed totals, not answers.</p>
+    <div class="flow">
+      <div class="frow good f5"><span class="flab">How an owner gets paid</span>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><b>Connect</b><span>Battery, solar or wind joins</span></div><div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Validate</b><span>Tested for grid services</span></div><div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></svg></span><b>Participate</b><span>Bid into balancing markets</span></div><div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span><b>Optimise</b><span>Run hour by hour</span></div><div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Get paid</b><span>Settled days later</span></div>
+      </div>
+      <p class="fapi"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg></span><span>Every step raised a question the old portal couldn’t answer: is my asset working, what did it earn, and is that number final?</span></p>
     </div>
-    <div class="figs">
-      <div><b>1 GW+</b><span>connected to the virtual power plant</span></div>
-      <div><b>4</b><span>tabs per site: overview, financial, scheduling, site data</span></div>
-      <div><b>3</b><span>asset types: battery, solar, hybrid</span></div>
+    <ol class="chal ic">
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg></span><div>Owners saw totals, not answers: is my asset working, what did it earn, is that final.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c0 4-3 7-6 8M13 20l4-9 4 9M14.5 17h5"/></svg></span><div>Grid signals like frequency and state of charge meant little to most owners.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div>Revenue settles days later, so early numbers change. Showing them as final put trust at risk.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div>Batteries, solar and hybrid sites shared one layout, so some charts were always empty.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><div>Some owners run three sites, some thirty. One overview had to work for both.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">02 · My approach</p>
+    <h2>Four principles behind every screen</h2>
+    <div class="prin">
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span>Principle 01</span><b>Answer the three questions first</b><p>Working, earned, final. Everything else is one click deeper.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M8 4v2M6 6c0 4 3 7 6 8M10 6c0 4-3 7-6 8M13 20l4-9 4 9M14.5 17h5"/></svg></span><span>Principle 02</span><b>Translate, don’t simplify</b><p>Keep the grid-grade number and add a reading anyone gets.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Principle 03</span><b>An estimate never looks final</b><p>Trust breaks the first time money appears to shrink.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span>Principle 04</span><b>One page that adapts</b><p>The asset type picks the headline number, not the owner.</p></div>
     </div>
   </div></section>
 
   <section class="wf-sec"><div class="wrap">
-    <p class="num">02 · Data into decisions</p>
-    <h2>Turning grid signals into something an owner can read</h2>
-    <p class="txt">Each chart started as a question in review. I kept the threads next to the frames, because the trade-offs live there.</p>
+    <p class="num">03 · Key decisions</p>
+    <h2>The moves that did the work</h2>
 
-    <div class="pair">
-      <figure class="shot"><img src="assets/q/sitedata.jpg" alt="Site data tab: energy flow between PV, battery, grid and load, a grid frequency gauge at 50.0 Hz, site load gauge, battery state of charge with forecast range, and PV output" loading="lazy"><figcaption>Site data. Live flow, frequency as a gauge, charge with a forecast range.</figcaption></figure>
-      <aside class="note"><b>Review thread</b>
-        <ul class="cmt">
-          <li><span>PO</span>Frequency should be a gauge. Green in the normal band, yellow at the edges, red beyond.</li>
-          <li><span>PO</span>No forecast in power. Actual stops where forecast begins, and forecast is a range.</li>
-          <li><span>PO</span>Battery shows current charge, solar shows current power.</li>
-          <li class="me"><span>Me</span>Start from green and end with red.</li>
-          <li><span>Why</span>An engineer reads 50.0 Hz. An owner reads green. The gauge gives both.</li>
-        </ul>
-      </aside>
+    <div class="dec">
+      <p class="dn">D—01</p><h3>Frequency and charge as banded gauges, forecast as a range</h3>
+      <div class="pair">
+        <figure class="shot"><img width="1142" height="1600" src="assets/q/sitedata.jpg" alt="Site data view: energy flow between solar, battery, grid and load, a grid frequency gauge with green, yellow and red bands, and battery charge with a shaded forecast range" loading="lazy"><figcaption>Site data. Live flow, frequency as a gauge, charge with a forecast range.</figcaption></figure>
+        <aside class="note"><b>From review</b>
+          <ul class="cmt">
+            <li><span>PO</span>Frequency as a gauge, banded green to red.</li>
+            <li><span>PO</span>Actual stops where forecast starts. Forecast as a range.</li>
+            <li class="me"><span>Me</span>Start from green and end with red.</li>
+          </ul>
+        </aside>
+      </div>
+      <p class="why"><span>Why</span>An engineer reads 50.0 Hz. An owner reads green. A range tells the truth about a forecast; a single line pretends to know.</p>
     </div>
 
-    <div class="pair">
-      <figure class="shot"><img src="assets/q/finance.jpg" alt="Financial data tab: revenue split by service, battery usage breakdown, consumed vs produced energy, and stacked bars of revenue and quantity per service by hour" loading="lazy"><figcaption>Financial data. Revenue and quantity, split the same way.</figcaption></figure>
-      <aside class="note"><b>Review thread</b>
-        <ul class="cmt">
-          <li><span>Stakeholder</span>Per service. Make it one card. Sum the selected dates.</li>
-          <li><span>PO</span>Split bars per service, like the revenue charts. All four.</li>
-          <li><span>Why</span>Same split, same colours, every chart. Learn it once, read it everywhere.</li>
-        </ul>
-      </aside>
+    <div class="dec">
+      <p class="dn">D—02</p><h3>One split per service, on every chart</h3>
+      <figure class="shot"><img width="1458" height="1600" src="assets/q/finance.jpg" alt="Financial view: revenue split by service, battery usage breakdown, consumed vs produced energy, and stacked hourly bars of revenue and quantity per service" loading="lazy"><figcaption>Financial data. Revenue and quantity, split the same way.</figcaption></figure>
+      <p class="why"><span>Why</span>Learn the colours once and every chart reads the same. Revenue and quantity line up hour by hour, so owners can see what earned what.</p>
     </div>
 
-    <div class="pair">
-      <figure class="shot"><img src="assets/q/revenue.jpg" alt="Four revenue chart states: verified hourly, verified daily, estimated with dashed outlines, and a mixed view with a cut-off date marker" loading="lazy"><figcaption>Verified, estimated and cut-off. Money that isn't final shouldn't look final.</figcaption></figure>
-      <aside class="note"><b>The trust problem</b>Settlement lags. Showing an estimate as a solid bar promises money that may change. I drew estimates as dashed outlines and marked the cut-off date where verified ends.
-        <ul class="cmt">
-          <li><span>PO</span>Can estimates use only opacity instead of white with a dotted outline?</li>
-          <li><span>Open</span>How loud should “not final yet” be?</li>
-        </ul>
-      </aside>
+    <div class="dec">
+      <p class="dn">D—03</p><h3>Verified, estimated and cut-off look different</h3>
+      <div class="pair">
+        <figure class="shot"><img width="888" height="1600" src="assets/q/revenue.jpg" alt="Four revenue chart states: verified hourly, verified daily, estimated with dashed outlines, and a mixed view with a cut-off date marker" loading="lazy"><figcaption>Solid for verified, dashed for estimated, a marker where settlement stops.</figcaption></figure>
+        <aside class="note"><b>Still open</b>The PO asked whether estimates could use opacity alone instead of a dashed outline. Calmer, but easier to miss. How loud should “not final yet” be?</aside>
+      </div>
+      <p class="why"><span>Why</span>Settlement lags by days. A solid bar is a promise; a dashed one is an honest guess.</p>
     </div>
 
-    <div class="pair">
-      <figure class="shot"><img src="assets/q/schedule.jpg" alt="Scheduling tab: scheduled capacity up and down, scheduled energy up and down per service by hour, with hatched bars for reduced availability" loading="lazy"><figcaption>Scheduling. What the asset is committed to, hour by hour.</figcaption></figure>
-      <aside class="note"><b>Review thread</b>
-        <ul class="cmt">
-          <li><span>Stakeholder</span>Show the quantity participated in the market.</li>
-          <li><span>Why</span>Hatched bars for reduced availability, so a gap reads as planned, not broken.</li>
-        </ul>
-      </aside>
+    <div class="dec">
+      <p class="dn">D—04</p><h3>Planned gaps look planned</h3>
+      <figure class="shot crop"><img width="1102" height="1600" src="assets/q/schedule.jpg" alt="Scheduling view: capacity and energy committed up and down per service by hour, with hatched bars for reduced availability" loading="lazy"><figcaption>Scheduling. Hatched bars mark reduced availability.</figcaption></figure>
+      <p class="why"><span>Why</span>A dip in committed capacity reads as broken unless it looks deliberate. Hatching says “scheduled” without a legend lookup.</p>
     </div>
-  </div></section>
 
-  <section class="wf-sec dark-band"><div class="wrap">
-    <p class="num">03 · Trade-offs</p>
-    <h2>Six ways to show all sites</h2>
-    <p class="txt">From list to map, on one board. Cards scan fast at three sites. Tables hold up at thirty. The PO and I argued it in comments, not slides.</p>
-    <div class="duo">
-      <figure class="shot"><img src="assets/q/opt1.jpg" alt="Option 1: list of site cards with power, month-to-date revenue, asset count and BTM or FTM chips, and an incomplete setup warning" loading="lazy"><figcaption>Option 1. Rows with the three numbers owners ask for.</figcaption></figure>
-      <figure class="shot"><img src="assets/q/opt4.jpg" alt="Option 4: dark site list beside a map with a pop-up card for one site" loading="lazy"><figcaption>Option 4. Map first. Nice for three sites, noisy for thirty.</figcaption></figure>
+    <div class="dec">
+      <p class="dn">D—05</p><h3>All sites as rows with three numbers, status in a table</h3>
+      <div class="duo">
+        <figure class="shot"><img width="1161" height="810" src="assets/q/opt1.jpg" alt="Option 1: list of site rows with power, month-to-date revenue, asset count, connection type chips and an incomplete setup warning" loading="lazy"><figcaption>Option 1. Rows with power, revenue and assets.</figcaption></figure>
+        <figure class="shot"><img width="1161" height="810" src="assets/q/opt4.jpg" alt="Option 4: dark site list beside a map with a pop-up card for one site" loading="lazy"><figcaption>Option 4. Map first. Nice at three sites, noisy at thirty.</figcaption></figure>
+      </div>
+      <p class="why"><span>Why</span>Cards scan fast at three sites; tables hold up at thirty. I also checked the list at 1920px, so large screens don’t turn it into empty space.</p>
     </div>
-    <div class="round">
-      <p class="rlab">Comment thread · All sites</p>
-      <p class="fb"><b>Me</b>Do you want to replace the cards with a table, or put the table inside each card? We could fold service status into the tiles.</p>
-      <p class="fb"><b>PO</b>Table. Asset, service, status. Then another table below for status, as we discussed.</p>
-    </div>
-    <figure class="shot wide"><img src="assets/q/opt6.jpg" alt="Option 6 at 1920 pixels wide: the list layout stretched on a large screen" loading="lazy"><figcaption>Option 6 checked at 1920px. Rows stay readable, space stays honest.</figcaption></figure>
-  </div></section>
 
-  <section class="wf-sec"><div class="wrap">
-    <p class="num">04 · Systems, not screens</p>
-    <h2>One site page, three kinds of asset</h2>
-    <p class="txt">Batteries, solar and hybrid sites share one page. The asset type decides the headline number, so nobody gets an empty chart.</p>
-    <ul class="rules">
-      <li><b>Battery</b> leads with current charge and its forecast range</li>
-      <li><b>Solar</b> leads with current power output</li>
-      <li><b>Hybrid</b> shows both, in the same energy flow</li>
-      <li><b>2026 redesign</b> kept the current brand language, so the build reused what existed</li>
-    </ul>
-    <div class="duo">
-      <figure class="shot"><img src="assets/q/firsttime.jpg" alt="First time: Welcome to Qurrent, what a site is, create your first site, and how it works in three steps, connect, orchestrate, trade" loading="lazy"><figcaption>No sites yet. The empty state explains the business model in three steps.</figcaption></figure>
-      <figure class="shot"><img src="assets/q/claim.jpg" alt="Claim asset dialog over the portfolio overview" loading="lazy"><figcaption>Claiming an asset. The first action, kept to one dialog.</figcaption></figure>
+    <div class="dec">
+      <p class="dn">D—06</p><h3>The empty portal explains how owners get paid</h3>
+      <div class="duo">
+        <figure class="shot"><img width="1161" height="1041" src="assets/q/firsttime.jpg" alt="First-time view: welcome panel, create your first site, and three steps: connect, orchestrate, trade" loading="lazy"><figcaption>No sites yet. Three steps: connect, orchestrate, trade.</figcaption></figure>
+        <figure class="shot"><img width="1400" height="931" src="assets/q/claim.jpg" alt="Claim asset dialog over the portfolio overview" loading="lazy"><figcaption>Claiming an asset, kept to one dialog.</figcaption></figure>
+      </div>
+      <p class="why"><span>Why</span>The empty state is the first screen every new owner sees. It should sell the model, not just say “nothing here”.</p>
     </div>
   </div></section>
 
   <section class="wf-sec"><div class="wrap">
-    <p class="num">05 · Where it landed</p>
+    <p class="num">04 · Working with the team</p>
+    <h2>How decisions got made</h2>
+    <ol class="chal team ic">
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>Reviews in the PO’s rhythm.</b> Each chart started as a question in review. Threads sat beside the frames, so every decision stayed traceable.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg></span><div><b>Asking, not assuming.</b> On all sites I asked whether status belonged inside each card or in its own table. The answer, a table, reshaped the layout.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg></span><div><b>Reuse over rebuild.</b> The 2026 redesign kept the existing visual language, so engineering could reuse components instead of starting again.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">05 · Results</p>
     <h2>Decided, held as principle, still open</h2>
     <div class="tri3">
       <div><p class="rlab">Decided with the PO</p><p>Frequency as a banded gauge. Forecast as a range. Per-service split on every chart. Status as a table.</p></div>
       <div><p class="rlab">Kept as principle</p><p>Verified and estimated never look the same. The asset type picks the headline number.</p></div>
       <div class="parked"><p class="rlab">Still open</p><p>Opacity or outline for estimates. Cards or tables once owners pass a handful of sites.</p></div>
     </div>
-    <p class="fb"><b>Next time</b>I'd put the revenue view in front of a few owners, not only the PO and ops, to check that “estimated” reads the way we meant.</p>
-    <p style="margin-top:48px"><a class="btn ink" href="#work">Back to all work</a></p>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">06 · Learnings</p>
+    <blockquote class="lq">“Owners don’t want more data. They want to know whether they can trust the number.”</blockquote>
+    <ul class="learn">
+      <li>Test the revenue view with owners, not only the PO and ops, to check that “estimated” reads the way we meant.</li>
+      <li>Agree the success measure before the first screen, such as fewer payout questions to support.</li>
+    </ul>
+    <a class="nextcs" href="#housing"><span>Next case study</span><b>Gotlandshem: bringing listings home</b><i aria-hidden="true">→</i></a>
+  </div></section>
+</article>
+
+<!-- ============ CASE STUDY: GOTLANDSHEM ============ -->
+<article id="ch" class="wf" aria-labelledby="ch-h">
+  <header class="wf-head"><div class="wrap">
+    <a class="back" href="#work"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
+    <p class="crumb">Public housing <span>·</span> Website <span>·</span> Workshops and integration</p>
+    <h1 class="display" id="ch-h">Bringing listings home</h1>
+    <p class="lead">Gotlandshem rents homes, premises, storage and parking across Gotland. Its website listed them, but every click sent people off to a separate property system to see the details or apply. I led the analysis and design that brought those pages onto the website, then reworked the start page so tenants and home seekers find their way in.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>UX designer, workshop lead</dd></div>
+      <div><dt>Team</dt><dd>Agency PM, solution architect, client customer service, content and IT</dd></div>
+      <div><dt>When</dt><dd>April to August 2024</dd></div>
+      <div><dt>Platform</dt><dd>Umbraco website, desktop and mobile</dd></div>
+    </dl>
+    <div class="figs hfigs">
+      <div><b>3</b><span>workshops: process, feasibility, design</span></div>
+      <div><b>4</b><span>object types: homes, premises, storage, parking</span></div>
+      <div><b>4</b><span>start page options, plus an alert component</span></div>
+    </div>
+    <figure class="cs-hero"><img width="965" height="592" src="assets/gh/hero.jpg" alt="A three-storey red brick apartment building on a sunny street, typical of the homes listed on the site"></figure>
+  </div></header>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">01 · The challenge</p>
+    <h2>One click, two systems</h2>
+    <p class="txt">The main bottleneck was the redirect. Listings were on the website, but opening one handed people over to the property system’s own portal: another look, another login, and only the data that system chose to expose. Every click leaked trust and traffic.</p>
+    <div class="flow" role="img" aria-label="Before: website listing redirects to the property system portal, then a long apply flow. After: listing, detail page and interest all on the website, with the property system feeding data behind the scenes.">
+      <div class="frow bad"><span class="flab">Before</span>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><b>Website</b><span>Browse listings</span></div>
+        <div class="farr x"><i>redirect</i></div>
+        <div class="fnode ext"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><b>Property system portal</b><span>Different look, separate login, limited data</span></div>
+        <div class="farr"></div>
+        <div class="fnode ext"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Apply</b><span>Many steps, details retyped</span></div>
+      </div>
+      <div class="frow good"><span class="flab">After</span>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><b>Website</b><span>Browse listings</span></div>
+        <div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h7v8M14 4v6h7"/></svg></span><b>Detail page</b><span>Facts, floor plan, map, parking</span></div>
+        <div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><b>Submit interest</b><span>From every detail page</span></div>
+      </div>
+      <p class="fapi"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><span>The property system stays the source of truth. Its API feeds listing data in and takes interest out, behind the scenes. What that API could and couldn’t give us shaped every screen.</span></p>
+    </div>
+    <ol class="chal ic">
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><div><b>The redirect.</b> Details and applications lived in the property system, so every click was a hand-off to another site.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><div>The property system decided what could be shown. Some data, like floor plans and documents, couldn’t be fetched at all.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div>Registering as an applicant took many steps. Users complained, and customer service agreed.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span><div>Parking was listed by wide address ranges, like “3–13, 31–55”, which made a single spot hard to find.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9 9 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.4M6.5 7.6C4.3 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 3.5-.7"/></svg></span><div>On the start page, a news slider buried the two pages most people came for: Tenants and Housing seekers.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">02 · My approach</p>
+    <h2>Four principles behind the work</h2>
+    <div class="prin">
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span>Principle 01</span><b>Feasibility before pixels</b><p>Know what the data allows before promising a screen.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span>Principle 02</span><b>One home for every object</b><p>Homes, premises, storage and parking share one pattern.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span>Principle 03</span><b>Show only what’s true</b><p>No empty fields, no features a home doesn’t have.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span>Principle 04</span><b>Route people early</b><p>Tenants and seekers pick their path on the first screen.</p></div>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">03 · Three workshops</p>
+    <h2>From current process to concept sketches</h2>
+    <div class="pair pboard">
+      <figure class="shot"><img width="390" height="472" src="assets/gh/board.jpg" alt="Workshop board on a monitor: Gotlandshem feature review, detail pages and change of residence, with sticky notes under User needs and goals" loading="lazy"><figcaption>Workshop 1 board, user needs and goals. Captured from my story that day.</figcaption></figure>
+      <aside class="note"><b>Notes from the board</b>
+        <ul class="cmt">
+          <li><span>Need</span>Accessible directly from the start page, no need to ask for the rental objects.</li>
+          <li><span>Need</span>See details without logging in.</li>
+          <li><span>Need</span>Different view modes.</li>
+          <li><span>Like</span>Not everyone can post a change of residence ad.</li>
+        </ul>
+      </aside>
+    </div>
+    <ol class="chal team ic">
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span><div><b>Process review, 2 hours.</b> Customer service and the content manager walked through today’s flows and real complaints. Output: an empathy map and task analysis.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><div><b>Technical feasibility, 1 hour.</b> With the property system’s IT support and our solution architect: which data we could fetch for detail pages, and what moving change of residence would cost.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><b>Design workshop, 1 hour.</b> I played back the insights and tested concept sketches against what was feasible. Output: a report setting the limits for wireframes.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">04 · Key decisions</p>
+    <h2>The moves that did the work</h2>
+
+    <div class="dec">
+      <p class="dn">D—01</p><h3>One listing pattern, one tab per object type</h3>
+      <figure class="shot crop"><img width="1347" height="1900" src="assets/gh/list.jpg" alt="Rent from us listing page with tabs for residence, parking, premises, storage and change of residence, cards with photos and rent, and a map beside the list" loading="lazy"><figcaption>Listing with tabs per object type, a list beside the map, filters and sorting.</figcaption></figure>
+      <p class="why"><span>Why</span>Four object types, one way to browse. Learn it once on homes and it works for parking too.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—02</p><h3>Detail pages on the website, not behind a redirect</h3>
+      <div class="pair">
+        <figure class="shot crop"><img width="1197" height="2190" src="assets/gh/detail.jpg" alt="Residence detail page: photo gallery, tabs for overview, what it offers, floor plan, map and parking, a sticky card with rent, size, floor, highest queue score and submit your interest" loading="lazy"><figcaption>Residence detail. Facts, floor plan, map and nearby parking on one page.</figcaption></figure>
+        <aside class="note"><b>Built around the data</b>The sticky card holds what decides an application: rent, size, floor and the highest queue score so far. “Submit your interest” stays in reach while people scroll.<br><br>Amenities a home lacks are struck through, so absence is a fact, not a guess.</aside>
+      </div>
+      <p class="why"><span>Why</span>People could judge a home without leaving the site or logging in, which was the first need on the board.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—03</p><h3>Parking grouped by address, not by ranges</h3>
+      <div class="duo">
+        <figure class="shot crop"><img width="1347" height="1880" src="assets/gh/parking.jpg" alt="Parking listing grouped by address with spot numbers, price and availability, a view more link, and map clusters showing counts" loading="lazy"><figcaption>Spots grouped under the address, with “view more” and counts on the map.</figcaption></figure>
+        <figure class="shot crop"><img width="1262" height="2120" src="assets/gh/pdetail.jpg" alt="Parking detail page with the spot marked on a photo, address range, monthly fee, a note on which residents can apply, map and nearby spots" loading="lazy"><figcaption>Parking detail says who may apply, in plain words.</figcaption></figure>
+      </div>
+      <div class="round">
+        <p class="rlab">Email thread with the client, after workshop 1</p>
+        <p class="fb"><b>Me</b>Why does someone looking for spot 162 need to see “3–13, 31–55” in the title?</p>
+        <p class="fb"><b>Client</b>Those homes share one parking lot, so the lot is named after the whole range. Several people can apply; the property system queues them in order.</p>
+      </div>
+      <p class="why"><span>Why</span>The range is a rule, not a label. So it moved into the detail as “residents of 1–49 can apply”, and the list leads with the spot.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—04</p><h3>A start page that routes people first</h3>
+      <div class="duo">
+        <figure class="shot crop"><img width="602" height="1170" src="assets/gh/home1.jpg" alt="Start page option 1: hero with I am a tenant and I am a housing seeker buttons, an alert on the photo, three news stories, the rental search and how it works" loading="lazy"><figcaption>Option 1. Audience buttons in the hero, then news and search.</figcaption></figure>
+        <figure class="shot crop"><img width="645" height="1160" src="assets/gh/home4.jpg" alt="Start page option 4: rental search in the hero, a banner for new apartments, and a find your way card with tenant and seeker buttons" loading="lazy"><figcaption>Option 4. Search first, audiences in a card on the photo.</figcaption></figure>
+      </div>
+      <p class="why"><span>Why</span>The brief was simple: too few visits to Tenants and Housing seekers. Four options traded hero space between routing and search, so the client could choose with the trade-off in plain sight.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—05</p><h3>An alert that leads with the image</h3>
+      <figure class="shot"><img width="1200" height="379" src="assets/gh/alert.jpg" alt="Hero alert component: a photo with a bold red card reading new listings, 16 new apartments available this fall" loading="lazy"><figcaption>Alert component for news that can’t be missed, like new apartments.</figcaption></figure>
+      <p class="why"><span>Why</span>Big news was getting lost in the news list. A bold card on a photo can be switched on by editors when it matters, and off when it doesn’t.</p>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">05 · Working with the team</p>
+    <h2>Technical dependencies, handled early</h2>
+    <ol class="chal team ic">
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><div><b>Domain first.</b> As an external participant I asked for every recording and slide deck, then followed up by email on queue points, matching and parking rules until the logic was clear.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><div><b>Scope set in writing.</b> Queue days stayed in the property system, out of scope. Registration was flagged: no BankID data pull, so applicants retyped details. I mapped the simpler flow the client wanted.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h7v8M14 4v6h7"/></svg></span><div><b>Workarounds agreed, not assumed.</b> If documents can’t be fetched, floor plans are uploaded as images with a naming pattern the CMS recognises.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"/></svg></span><div><b>Feedback turned into a list.</b> After the final presentation: scrollable tabs with a marker, parking icons and filters, only real attributes, interest form on every detail page, map sync on click.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">06 · Results</p>
+    <h2>Delivered, presented, handed over</h2>
+    <div class="tri3">
+      <div><p class="rlab">Delivered</p><p>Listing and detail pages for four object types, a start page in four options, and an alert component, for desktop and mobile.</p></div>
+      <div><p class="rlab">Agreed with the client</p><p>Details on the website. Parking by address. Interest form on every detail page. Floor plan workaround.</p></div>
+      <div class="parked"><p class="rlab">Out of my hands</p><p>The live site was later rebuilt by another team. It keeps the same direction: search first, audiences routed early.</p></div>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">07 · Learnings</p>
+    <blockquote class="lq">“The integration decided the design. Asking the system what it knows came before asking the user what they want.”</blockquote>
+    <ul class="learn">
+      <li>Bring the property system’s IT into the very first workshop, not the second.</li>
+      <li>Agree a traffic baseline for Tenants and Housing seekers before redesigning the start page, so the change can be measured.</li>
+    </ul>
+    <a class="nextcs" href="#design-to-code"><span>Next case study</span><b>Design to code: see it working before anyone builds it</b><i aria-hidden="true">→</i></a>
+  </div></section>
+</article>
+
+<!-- ============ CASE STUDY: DESIGN TO CODE ============ -->
+<article id="cc" class="wf" aria-labelledby="cc-h">
+  <header class="wf-head"><div class="wrap">
+    <a class="back" href="#work"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All work</a>
+    <p class="crumb">AI practice <span>·</span> Retail and hospitality POS <span>·</span> Design to code</p>
+    <h1 class="display" id="cc-h">See it working before anyone builds it</h1>
+    <p class="lead">A point-of-sale team only saw new ideas working after developers had built them, which is exactly when rework starts. I designed an agentic workflow where a product owner or designer iterates on an idea in the real app with AI, validates it on a live preview with the team, and hands developers a build-ready brief.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Lead UX, workflow designer</dd></div>
+      <div><dt>Team</dt><dd>Product owner, lead front-end developer, product specialist</dd></div>
+      <div><dt>When</dt><dd>2026</dd></div>
+      <div><dt>Platform</dt><dd>Flutter app, AI agents, GitHub, Figma</dd></div>
+    </dl>
+    <div class="figs hfigs">
+      <div><b>4</b><span>steps from idea to build-ready</span></div>
+      <div><b>2</b><span>lanes: explore freely, build reviewed</span></div>
+      <div><b>0</b><span>changes to the team’s release flow</span></div>
+    </div>
+  </div></header>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">01 · The challenge</p>
+    <h2>Ideas were seen too late</h2>
+    <p class="txt">In most teams an idea goes from Figma to a handoff to a sprint. The first time anyone clicks it is after it’s built. Every “that’s not what I meant” lands as rework.</p>
+    <div class="flow">
+      <div class="frow bad f5"><span class="flab">Before</span>
+        <div class="fnode ext"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>Idea</b><span>Sketch or Figma frame</span></div><div class="farr"></div>
+        <div class="fnode ext"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Handoff</b><span>Specs and screenshots</span></div><div class="farr"></div>
+        <div class="fnode ext"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><b>Sprint</b><span>Built from interpretation</span></div><div class="farr x"><i>surprise</i></div>
+        <div class="fnode ext"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg></span><b>Rework</b><span>Found during build, not before</span></div>
+      </div>
+      <div class="frow good f5"><span class="flab">After</span>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>Idea</b><span>PO or designer, plain words</span></div><div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><b>Iterate</b><span>With AI, in the real app</span></div><div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span><b>Validate</b><span>One preview link for everyone</span></div><div class="farr"></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Build-ready</b><span>Decision Record and build task</span></div>
+      </div>
+    </div>
+    <ol class="chal ic">
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div>Ideas took sprint cycles to become clickable.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg></span><div>Developers built from interpretation, not from a validated idea.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div>Decisions lived in chats and people’s heads, then got lost.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div>Figma and the product drifted apart until nobody trusted either.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><div>AI used ad hoc produced off-brand UI and more rework, not less.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">02 · My approach</p>
+    <h2>Four principles behind the workflow</h2>
+    <div class="prin">
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><span>Principle 01</span><b>Explore in the real product</b><p>Real components, real data, never the live app.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span><span>Principle 02</span><b>Agents lift, people decide</b><p>AI builds and records. Humans choose what’s worth building.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><span>Principle 03</span><b>Knowledge as a by-product</b><p>Nobody writes documentation. The work leaves it behind.</p></div>
+      <div><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span>Principle 04</span><b>No technical skills needed</b><p>Plain conversation. Never a git command.</p></div>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">03 · How it works</p>
+    <h2>Four steps, one safe space</h2>
+    <figure class="shot"><img width="1602" height="379" src="assets/cf/steps.jpg" alt="Diagram: start an idea on a safe copy of the real product, explore with AI and share a live preview link, close the idea with a Decision Record and build task, then build and review through the existing engineering process" loading="lazy"><figcaption>From my proposal. Exploration never touches the live product; delivery stays unchanged.</figcaption></figure>
+    <div class="say">
+      <p class="rlab">What people actually type</p>
+      <p class="bub">Start exploration: split bill. Show 3 options.</p>
+      <p class="bub">Save my work.</p>
+      <p class="bub">Give me the preview link.</p>
+      <p class="bub">Apply the comments.</p>
+      <p class="bub">I’m done.</p>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">04 · Key decisions</p>
+    <h2>The moves that did the work</h2>
+
+    <div class="dec">
+      <p class="dn">D—01</p><h3>Two lanes: explore freely, build reviewed</h3>
+      <figure class="shot"><img width="1637" height="829" src="assets/cf/lanes.jpg" alt="Diagram of two lanes: a sandbox branch where the owner starts, explores and closes an idea, and a feature branch where a developer builds it with full guardrails and engineer review before release" loading="lazy"><figcaption>Sandbox code is never merged. Only the Decision Record moves forward.</figcaption></figure>
+      <p class="why"><span>Why</span>Ideas need speed, production needs safety. Separating them gave the PO no blockers and engineering no new risk.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—02</p><h3>Several options on one preview link</h3>
+      <div class="pair">
+        <div class="mock" aria-label="Illustration of a preview with an option switcher for a split bill feature">
+          <div class="mk-top"><span>Preview · split bill</span><div class="mk-sw"><b>A</b><b>B</b><b class="on">C</b><b>C2</b></div></div>
+          <div class="mk-body">
+            <div class="mk-seat"><i>1</i><span>Seat 1</span><em>2 items</em></div>
+            <div class="mk-seat on"><i>2</i><span>Seat 2</span><em>3 items</em></div>
+            <div class="mk-seat"><i>3</i><span>Seat 3</span><em>1 item</em></div>
+            <div class="mk-row"><span class="mk-ghost">Split evenly</span><span class="mk-btn">Pay seat 2</span></div>
+            <div class="mk-state"><span>State</span><b>Rush hour</b><b>Payment error</b></div>
+          </div>
+        </div>
+        <aside class="note"><b>From the spec’s scenario</b>Guests want to split the bill and the PO isn’t sure how. The agent builds A, B and C side by side, with switches for hard-to-reach states like rush hour.
+          <ul class="cmt">
+            <li><span>Chosen</span>C2: by seat, plus a split-evenly shortcut. Matches how waiters think.</li>
+            <li><span>Not chosen</span>A too limited. B too slow at rush hour.</li>
+          </ul>
+        </aside>
+      </div>
+      <p class="why"><span>Why</span>Comparing working options beats debating static frames. The team picks with their hands, not their imagination.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—03</p><h3>The AI writes the Decision Record</h3>
+      <div class="pair">
+        <div class="rec" aria-label="Illustration of a Decision Record">
+          <p class="rec-h"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Decision Record · split-bill.md</b></p>
+          <dl>
+            <div><dt>Goal</dt><dd>Let guests split by seat at the table</dd></div>
+            <div><dt>Tried</dt><dd>A · B · C · C2</dd></div>
+            <div><dt>Chosen</dt><dd>C2, and why</dd></div>
+            <div><dt>Components</dt><dd>Existing + 1 proposal</dd></div>
+            <div><dt>Preview</dt><dd>link · screenshots</dd></div>
+            <div><dt>Build task</dt><dd>created on close</dd></div>
+          </dl>
+        </div>
+        <aside class="note"><b>Living product memory</b>Every closed idea leaves a record next to the code. Together they become a searchable knowledge base, and repeated findings turn into rules the AI follows next time.</aside>
+      </div>
+      <p class="why"><span>Why</span>Developers start from a validated idea and the reasons behind it, so nothing is re-decided in the sprint.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—04</p><h3>Works with or without shortcuts</h3>
+      <figure class="shot"><img width="1615" height="812" src="assets/cf/layers.jpg" alt="Five-layer safety net: skills, natural-language intents, branch-aware rules, automation, and recovery at close" loading="lazy"><figcaption>Each layer catches what the one above misses.</figcaption></figure>
+      <p class="why"><span>Why</span>Most ideas come from people who will never learn a command. Only two things are required: start in a sandbox, and close the idea.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—05</p><h3>A ladder before any new component</h3>
+      <ol class="ladder">
+        <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><b>Exists?</b><span>Use it</span></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><b>A variant?</b><span>Use it</span></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><b>Composable?</b><span>Compose it</span></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>None of these</b><span>Propose it, designer decides</span></li>
+      </ol>
+      <p class="why"><span>Why</span>New ideas look like the rest of the product, and the design system grows on purpose, not by accident.</p>
+    </div>
+
+    <div class="dec">
+      <p class="dn">D—06</p><h3>Figma and code in sync, both ways</h3>
+      <div class="sync">
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>Figma</b><span>Frames, variables, library</span></div>
+        <div class="sync-arr"><span>build from frames →</span><span>← refined ideas, tokens back</span></div>
+        <div class="fnode"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><b>Product</b><span>Design system package</span></div>
+      </div>
+      <p class="fapi"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>A weekly drift check compares both sides. The designer decides which side is right, item by item, and the agent fixes the other.</span></p>
+      <p class="why"><span>Why</span>When Figma and the product disagree, nobody trusts either. One truth keeps designers and developers on the same page.</p>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">05 · Working with the team</p>
+    <h2>Built with engineering, not around it</h2>
+    <ol class="chal ic team">
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><div><b>Same branches, same reviews.</b> Nothing changes for engineering. Only one new branch prefix, and sandbox code is never merged.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span><div><b>Reviewed with the lead front-end developer and product specialist.</b> The spec went through four versions as their questions came in.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg></span><div><b>V1 to V4.</b> “Handoff doc” became the Decision Record, a use case for refining live features was added, and the language moved from skills to plain words.</div></li>
+      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg></span><div><b>Open questions, in writing.</b> Preview builds for Flutter, which data sandboxes use, and whether tokens in code match Figma today.</div></li>
+    </ol>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">06 · Results</p>
+    <h2>Proven in practice, ready for a pilot</h2>
+    <div class="tri3">
+      <div><p class="rlab">Proven</p><p>I ran the workflow end to end myself: idea, iterations, preview, Decision Record and build task. It works as designed.</p></div>
+      <div><p class="rlab">Measures agreed</p><p>Time from idea to preview, rework during build, design system issues in PRs, record completeness, adoption.</p></div>
+      <div class="parked"><p class="rlab">Next</p><p>A client pilot on one or two real features, with a baseline captured first so the comparison is fair.</p></div>
+    </div>
+  </div></section>
+
+  <section class="wf-sec"><div class="wrap">
+    <p class="num">07 · Learnings</p>
+    <blockquote class="lq">“The win isn’t faster screens. It’s that everyone sees the idea working before anyone commits to building it.”</blockquote>
+    <ul class="learn">
+      <li>Design for the person who will never use a shortcut. The safety net matters more than the features.</li>
+      <li>Capture today’s baseline before the pilot, or faster will only ever be a feeling.</li>
+    </ul>
+    <a class="nextcs" href="#engineering-intelligence"><span>Next case study</span><b>Engineering Intelligence: making project confidence visible</b><i aria-hidden="true">→</i></a>
   </div></section>
 </article>
 
@@ -1028,7 +1625,7 @@ body.case-q #cq{display:block}
   var ticking = false;
   function onScroll(){
     top.classList.toggle('scrolled', window.scrollY > 10);
-    if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; if (!document.body.classList.contains('case') && !document.body.classList.contains('case-q')){ straighten(); pickStep(); } }); }
+    if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; if (!document.body.classList.contains('case') && !document.body.classList.contains('case-q') && !document.body.classList.contains('case-h') && !document.body.classList.contains('case-c')){ straighten(); pickStep(); } }); }
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
@@ -1056,7 +1653,31 @@ body.case-q #cq{display:block}
   /* radar: respect reduced motion for the SMIL sweep */
   if (reduce) document.querySelectorAll('.radar').forEach(function(r){ try{ r.pauseAnimations(); }catch(e){} });
   /* routing: each case study has its own hash */
-  var CASES = {'engineering-intelligence':{cls:'case',pre:'ei-',title:'Making discovery visible'}, 'qurrent':{cls:'case-q',pre:'q-',title:'Making grid revenue readable'}};
+  var CASES = {'engineering-intelligence':{cls:'case',pre:'ei-',title:'Making discovery visible'}, 'energy-platform':{cls:'case-q',pre:'q-',title:'Making grid revenue readable'}, 'housing':{cls:'case-h',pre:'h-',title:'Bringing listings home'}, 'design-to-code':{cls:'case-c',pre:'c-',title:'See it working before anyone builds it'}};
+  /* case study: build a sticky section rail from each section label */
+  document.querySelectorAll('article.wf').forEach(function(art){
+    var secs = [].slice.call(art.querySelectorAll('.wf-sec')).filter(function(x){ return x.querySelector('.num'); });
+    if (!secs.length) return;
+    var nav = document.createElement('nav'); nav.className = 'csnav'; nav.setAttribute('aria-label','On this page');
+    var html = '<p>On this page</p><ol>';
+    secs.forEach(function(sec, i){
+      var t = sec.querySelector('.num').textContent.split('·'); var n = (t[0]||'').trim(), label = (t[1]||t[0]).trim();
+      html += '<li><a href="#" data-i="'+i+'"><span>'+n+'</span>'+label.replace(/[<&]/g,'')+'</a></li>';
+    });
+    nav.innerHTML = html + '</ol>'; art.appendChild(nav);
+    var links = nav.querySelectorAll('a');
+    links.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var t = secs[+a.dataset.i];
+      t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    }); });
+    function upd(){
+      if (art.offsetParent === null && getComputedStyle(art).display === 'none') return;
+      var y = window.innerHeight * 0.35, cur = 0;
+      secs.forEach(function(sec, i){ if (sec.getBoundingClientRect().top < y) cur = i; });
+      links.forEach(function(a, i){ a.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+      var ct = document.getElementById('contact'); nav.classList.toggle('off', !!ct && ct.getBoundingClientRect().top < window.innerHeight * 0.75);
+    }
+    window.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); window.addEventListener('hashchange', function(){ setTimeout(upd, 300); }); upd();
+  });
   var homeY = 0, first = true, root = document.documentElement;
   function jump(y, el){ if (el) el.scrollIntoView({behavior:'instant', block:'start'}); else window.scrollTo({top:y, left:0, behavior:'instant'}); }
   function route(){
