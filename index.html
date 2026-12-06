@@ -354,6 +354,8 @@ a.read{text-decoration:none}
 @keyframes ghalert{0%,66%{transform:translateY(18px);opacity:0}74%,92%{transform:none;opacity:1}100%{transform:translateY(0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.gh-cur,.gh-ring,.gh-caret{display:none}.gh-ten,.gh-card,.gh-type,.gh-alert{animation:none}.gh-type{transform:scaleX(0)}}
 
+
+.shot.vid video{display:block;width:100%;height:auto;background:#0F131C}
 /* case study template parts */
 @media (min-width:901px){.pair.pboard{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
 .hfigs{margin-top:28px}
@@ -1208,7 +1210,7 @@ body.case-c #cc{display:block}
     <p class="num">03 · Three workshops</p>
     <h2>From current process to concept sketches</h2>
     <div class="pair pboard">
-      <figure class="shot"><img width="390" height="472" src="assets/gh/board.jpg" alt="Workshop board on a monitor: Gotlandshem feature review, detail pages and change of residence, with sticky notes under User needs and goals" loading="lazy"><figcaption>Workshop 1 board, user needs and goals. Captured from my story that day.</figcaption></figure>
+      <figure class="shot vid"><video class="lazyvid" width="480" height="640" muted loop playsinline preload="none" poster="assets/gh/workshop-poster.jpg" aria-label="Workshop 1: the feature review board on screen, with sticky notes for user needs, pain points and suggestions"><source src="assets/gh/workshop.mp4" type="video/mp4"></video><figcaption>Workshop 1, filmed on the day. Client faces on the call are blurred.</figcaption></figure>
       <aside class="note"><b>Notes from the board</b>
         <ul class="cmt">
           <li><span>Need</span>Accessible directly from the start page, no need to ask for the rental objects.</li>
@@ -1678,6 +1680,19 @@ body.case-c #cc{display:block}
     }
     window.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); window.addEventListener('hashchange', function(){ setTimeout(upd, 300); }); upd();
   });
+  /* lazy videos: load and play only once scrolled into view */
+  (function(){ var vs=[].slice.call(document.querySelectorAll('video.lazyvid')); if(!vs.length) return;
+    function manual(v){ v.controls = true; }
+    if (reduce || !('IntersectionObserver' in window)) { vs.forEach(manual); return; }
+    function inView(v){ var r=v.getBoundingClientRect(), h=window.innerHeight||0; return r.height>0 && r.top < h*0.75 && r.bottom > h*0.25; }
+    function framed(){ return document.documentElement.scrollHeight <= window.innerHeight + 40; } /* page shown at full height inside a host frame: no own scrolling */
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
+      if (framed()) { manual(v); return; }
+      if (e.isIntersecting && e.intersectionRatio >= .5 && inView(v)) { var p=v.play(); if(p&&p.catch) p.catch(function(){ manual(v); }); }
+      else if (!v.paused) v.pause(); }); },{threshold:[0,.5,1]});
+    vs.forEach(function(v){ io.observe(v); });
+    window.addEventListener('hashchange', function(){ vs.forEach(function(v){ v.pause(); }); });
+  })();
   var homeY = 0, first = true, root = document.documentElement;
   function jump(y, el){ if (el) el.scrollIntoView({behavior:'instant', block:'start'}); else window.scrollTo({top:y, left:0, behavior:'instant'}); }
   function route(){
