@@ -356,6 +356,20 @@ a.read{text-decoration:none}
 
 
 .shot.vid video{display:block;width:100%;height:auto;background:#0F131C}
+
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.who>span{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);font-size:14.5px;color:var(--bone)}
+.who .ci{width:30px;height:30px;border-radius:50%;padding:0}.who .ci svg{width:17px;height:17px}
+.areas{display:flex;flex-direction:column;gap:12px;align-self:start}
+.area{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
+.area b{display:block;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:18px;color:var(--bone)}
+.area span:not(.ci){display:block;margin-top:4px;font-size:15px;color:var(--soft);font-style:italic}
+.trained{display:flex;gap:14px;align-items:flex-start;margin:4px 0 0;padding:14px;border-radius:12px;border:1px dashed var(--yellow);font-size:15px;line-height:1.5;color:var(--ink)}
+.steps3{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1100px}
+.steps3 li{padding:14px 16px;border-top:2px solid var(--yellow);background:var(--bg-2);border-radius:0 0 10px 10px}
+.steps3 b{display:block;font:600 13px/1.3 var(--mono);color:var(--yellow);letter-spacing:.04em}
+.steps3 span{display:block;margin-top:6px;font-size:15px;color:var(--ink)}
+@media (max-width:760px){.steps3{grid-template-columns:1fr}}
 /* case study template parts */
 @media (min-width:901px){.pair.pboard{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
 .hfigs{margin-top:28px}
@@ -1208,22 +1222,25 @@ body.case-c #cc{display:block}
 
   <section class="wf-sec"><div class="wrap">
     <p class="num">03 · Three workshops</p>
-    <h2>From current process to concept sketches</h2>
+    <h2>Every department, one board</h2>
+    <p class="txt">Customer service, content and IT each saw a different side of the same problem. I put them on one shared board, anonymous and timed, so every voice counted the same.</p>
+    <div class="who">
+      <span><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span>Customer service</span><span><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span>Content and communications</span><span><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>IT and property system</span><span><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Solution architect</span>
+    </div>
     <div class="pair pboard">
       <figure class="shot vid"><video class="lazyvid" width="480" height="640" muted loop playsinline preload="none" poster="assets/gh/workshop-poster.jpg" aria-label="Workshop 1: the feature review board on screen, with sticky notes for user needs, pain points and suggestions"><source src="assets/gh/workshop.mp4" type="video/mp4"></video><figcaption>Workshop 1, filmed on the day. Client faces on the call are blurred.</figcaption></figure>
-      <aside class="note"><b>Notes from the board</b>
-        <ul class="cmt">
-          <li><span>Need</span>Accessible directly from the start page, no need to ask for the rental objects.</li>
-          <li><span>Need</span>See details without logging in.</li>
-          <li><span>Need</span>Different view modes.</li>
-          <li><span>Like</span>Not everyone can post a change of residence ad.</li>
-        </ul>
-      </aside>
+      <div class="areas">
+        <p class="rlab">Three areas on the board</p>
+        <div class="area"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><div><b>User needs and goals</b><span>“See details without logging in.”</span></div></div>
+        <div class="area"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg></span><div><b>Pain points and frustrations</b><span>“It takes too many steps to become a customer.”</span></div></div>
+        <div class="area"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><div><b>Improvement suggestions</b><span>“What would make this feature better?”</span></div></div>
+        <p class="trained"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span>Affinity boards were new to the team, so I ran a short training first. Then they wrote, grouped and voted on their own.</span></p>
+      </div>
     </div>
-    <ol class="chal team ic">
-      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span><div><b>Process review, 2 hours.</b> Customer service and the content manager walked through today’s flows and real complaints. Output: an empathy map and task analysis.</div></li>
-      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><div><b>Technical feasibility, 1 hour.</b> With the property system’s IT support and our solution architect: which data we could fetch for detail pages, and what moving change of residence would cost.</div></li>
-      <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><b>Design workshop, 1 hour.</b> I played back the insights and tested concept sketches against what was feasible. Output: a report setting the limits for wireframes.</div></li>
+    <ol class="steps3">
+      <li><b>1 · Process review</b><span>Today’s flows and real complaints</span></li>
+      <li><b>2 · Feasibility</b><span>What the property system can give us</span></li>
+      <li><b>3 · Design</b><span>Concept sketches, tested against the limits</span></li>
     </ol>
   </div></section>
 
